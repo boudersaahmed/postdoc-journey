@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Postdoc journey",
+  "short_name": "Postdoc",
+  "description": "Track postdoctoral fellowship applications with Claude and ChatGPT.",
+  "lang": "en",
+  "theme_color": "#070d1a",
+  "background_color": "#070d1a",
+  "display": "standalone",
+  "orientation": "portrait",
+  "start_url": "./",
+  "scope": "./",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
