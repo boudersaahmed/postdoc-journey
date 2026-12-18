@@ -383,7 +383,7 @@ let D={tracks:[],steps:[],collab:[],sync:[],log:[],live:[],actions:[],meta:{},li
 let SRC=null,db=null,loaded=false,fresh=null,offline=false,conn={},installEvt=null,toastT=0,pulling=false,connErr='';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 (function(){const p=LS.get('pj-prefs',{});if(L[p.lang])st.lang=p.lang;if(['system','light','dark','amoled'].includes(p.mode))st.mode=p.mode;conn=LS.get('pj-conn',{})||{};
- try{const m=location.hash.match(/[#&]k=([^&]+)/);if(m){conn.key=decodeURIComponent(m[1]);LS.set('pj-conn',conn);history.replaceState(null,'',location.pathname+location.search+'#home')}}catch(e){}})();
+ try{const m=location.hash.match(/[#&]k=([^&]+)/),a=location.hash.match(/[#&]api=([^&]+)/);if(m||a){if(m)conn.key=decodeURIComponent(m[1]);if(a){const u=decodeURIComponent(a[1]);if(/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u))conn.api=u}LS.set('pj-conn',conn);history.replaceState(null,'',location.pathname+location.search+'#home')}}catch(e){}})();
 const T=k=>(L[st.lang][k]!=null?L[st.lang][k]:L.en[k]!=null?L.en[k]:k);
 const pd=s=>{if(!s)return null;const m=String(s).slice(0,10).split('-').map(Number);return m.length===3&&m[0]?new Date(m[0],m[1]-1,m[2]):null};
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
@@ -412,6 +412,26 @@ function flag(c,w){
   de:'<rect width="36" height="8"/><rect y="8" width="36" height="8" fill="#dd0000"/><rect y="16" width="36" height="8" fill="#ffce00"/>',
   at:'<rect width="36" height="8" fill="#ed2939"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8" fill="#ed2939"/>',
   eg:'<rect width="36" height="8" fill="#ce1126"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8"/><circle cx="18" cy="12" r="2.2" fill="#c09300"/>',
+  jp:'<rect width="36" height="24" fill="#fff"/><circle cx="18" cy="12" r="7" fill="#bc002d"/>',
+  cn:'<rect width="36" height="24" fill="#de2910"/><path d="M7 4l1.2 3.6H12L9 9.8l1.1 3.6L7 11.2 3.9 13.4 5 9.8 2 7.6h3.8z" fill="#ffde00"/>',
+  be:'<rect width="12" height="24"/><rect x="12" width="12" height="24" fill="#fdda24"/><rect x="24" width="12" height="24" fill="#ef3340"/>',
+  nl:'<rect width="36" height="8" fill="#ae1c28"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8" fill="#21468b"/>',
+  it:'<rect width="12" height="24" fill="#009246"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#ce2b37"/>',
+  ie:'<rect width="12" height="24" fill="#169b62"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#ff883e"/>',
+  ch:'<rect width="36" height="24" fill="#d52b1e"/><rect x="15.5" y="5" width="5" height="14" fill="#fff"/><rect x="11" y="9.5" width="14" height="5" fill="#fff"/>',
+  se:'<rect width="36" height="24" fill="#006aa7"/><rect x="10" width="5" height="24" fill="#fecc00"/><rect y="9.5" width="36" height="5" fill="#fecc00"/>',
+  dk:'<rect width="36" height="24" fill="#c8102e"/><rect x="10" width="4" height="24" fill="#fff"/><rect y="10" width="36" height="4" fill="#fff"/>',
+  no:'<rect width="36" height="24" fill="#ba0c2f"/><rect x="9" width="6" height="24" fill="#fff"/><rect y="9" width="36" height="6" fill="#fff"/><rect x="10.5" width="3" height="24" fill="#00205b"/><rect y="10.5" width="36" height="3" fill="#00205b"/>',
+  es:'<rect width="36" height="24" fill="#aa151b"/><rect y="6" width="36" height="12" fill="#f1bf00"/>',
+  pt:'<rect width="36" height="24" fill="#da291c"/><rect width="14" height="24" fill="#046a38"/><circle cx="14" cy="12" r="4" fill="#ffe900"/>',
+  ca:'<rect width="36" height="24" fill="#fff"/><rect width="9" height="24" fill="#d80621"/><rect x="27" width="9" height="24" fill="#d80621"/><path d="M18 6l1.5 3 2.5-1-1 4 2-1-1 3h-3v3h-2v-3h-3l-1-3 2 1-1-4 2.5 1z" fill="#d80621"/>',
+  us:'<rect width="36" height="24" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>`<rect y="${(i*24/13).toFixed(2)}" width="36" height="${(24/13).toFixed(2)}" fill="#b22234"/>`).join('')+'<rect width="15" height="13" fill="#3c3b6e"/>',
+  gb:'<rect width="36" height="24" fill="#012169"/><path d="M0 0l36 24M36 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l36 24M36 0L0 24" stroke="#c8102e" stroke-width="2"/><rect x="15" width="6" height="24" fill="#fff"/><rect y="9" width="36" height="6" fill="#fff"/><rect x="16.5" width="3" height="24" fill="#c8102e"/><rect y="10.5" width="36" height="3" fill="#c8102e"/>',
+  sa:'<rect width="36" height="24" fill="#006c35"/><rect x="9" y="13" width="18" height="1.5" fill="#fff"/>',
+  ae:'<rect width="36" height="8" fill="#00732f"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8"/><rect width="10" height="24" fill="#ff0000"/>',
+  qa:'<rect width="36" height="24" fill="#8a1538"/><rect width="11" height="24" fill="#fff"/>',
+  kr:'<rect width="36" height="24" fill="#fff"/><circle cx="18" cy="12" r="6" fill="#cd2e3a"/><path d="M12 12a6 6 0 0 0 12 0a3 3 0 0 0-6 0a3 3 0 0 1-6 0z" fill="#0047a0"/>',
+  au:'<rect width="36" height="24" fill="#012169"/><circle cx="27" cy="16" r="1.6" fill="#fff"/><circle cx="24" cy="8" r="1.3" fill="#fff"/><circle cx="31" cy="9" r="1.3" fill="#fff"/><circle cx="9" cy="18" r="2.2" fill="#fff"/>',
   eu:'<rect width="36" height="24" fill="#003399"/>'+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<circle cx="${(18+7*Math.cos(a)).toFixed(2)}" cy="${(12+7*Math.sin(a)).toFixed(2)}" r="1.1" fill="#ffcc00"/>`}).join('')}[c];
   return f?`<svg class="flag" viewBox="0 0 36 24" width="${w}" height="${h}" aria-hidden="true">${f}</svg>`:'';
 }
@@ -599,7 +619,7 @@ function msgFor(who){
   const ch=myChanges();
   if(who==='claude'){
     const g=lastOf('ChatGPT');
-    return `update\nFrom my Postdoc journey app, ${now}.\n${ch.length?'Since your last update I did:\n'+ch.join('\n'):'No changes on my side since your last update.'}\nChatGPT's latest entry: ${g.label||'none'} (${ago(g.ms)}).\nPlease read the newest files in 09_Sync_Log and 10_Platform/proposals, merge what is verified, publish the next PLATFORM_DATA file so my app refreshes, and tell me the one decision I need to make.`;
+    return `update\nFrom my Postdoc journey app, ${now}.\n${ch.length?'Since your last update I did:\n'+ch.join('\n'):'No changes on my side since your last update.'}\nChatGPT's latest entry: ${g.label||'none'} (${ago(g.ms)}).\nPlease read the newest files in 09_Sync_Log and 10_Platform/proposals${conn.api?', and my ticks in 10_Platform/PLATFORM_ACTIONS.json':''}, merge what is verified, save a small PLATFORM_PATCH file in 10_Platform (see PLATFORM_UPDATE_PROCEDURE.md) so my app refreshes, and tell me the one decision I need to make.`;
   }
   const c=lastOf('Claude');
   const tasks=D.collab.filter(x=>x.type==='task'&&!['done','verified','resolved'].includes(x.status)).map(x=>'- '+x.text);
