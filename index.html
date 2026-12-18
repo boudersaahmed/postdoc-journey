@@ -240,6 +240,7 @@ dl.facts dt{color:var(--ink2)}dl.facts dd{margin:0}
 .lnk{display:flex;gap:12px;align-items:center;padding:12px 0;min-height:52px;border-bottom:1px solid var(--sep);text-decoration:none;font-size:14px}
 .lnk:last-child{border-bottom:0}
 .lnk .i{color:var(--navy);--duo:var(--brown)}
+.meter{height:6px;border-radius:3px;background:var(--field);overflow:hidden;margin-top:2px}.meter i{display:block;height:100%;border-radius:3px;background:var(--ok)}
 .mini-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:12px;background:var(--field);font-size:12.5px;font-weight:600;white-space:nowrap}
 /* calendar */
 .cal{--lab:84px;direction:ltr}
@@ -344,7 +345,7 @@ setup_t:'Unlock your journey',setup_s:'Your applications are stored encrypted. O
 install:'Install the app',install_ios:'On iPhone: tap Share, then Add to Home Screen.',
 saved_q:'Saved on this phone. It will be sent when you are online.',savefail:'Not saved. Try again.',
 folders:'Folders and tools',reset:'Repair the app',rescue:'Something went wrong while opening the app.',
-since:'since your last update',saved:'Saved',adv:'Advanced: live link to Drive (optional)',saved_local:'Saved on this phone. Tap Update, then Ask Claude, to sync it.',nav_home:'Home',nav_apps:'Pipeline',nav_cal:'Calendar',nav_team:'AI team'},
+since:'since your last update',saved:'Saved',docs:'Documents',shared:'Same for every application',rounds:'Calls and interviews',refs:'Referees',refs_sub:'People who can write a recommendation letter for you, and which applications they are for. Claude keeps this list and reminds you when to follow up.',refs_empty:'No referees yet. Tell Claude the names of up to three people who could write a letter for you, and for which applications. Claude adds them here, with reminders.',refs_need:'Applications that may need letters',letters_need:'Letters',for_apps:'For',remind:'Remind',r_idea:'To ask',r_asked:'Asked',r_agreed:'Agreed',r_sent:'Letter sent',rs_planned:'To schedule',rs_waiting:'Waiting',rs_booked:'Booked',rs_done:'Done',upd_c:'Updated by Claude',upd_o:'New from ChatGPT',nav_refs:'Referees',ready_docs:'documents ready',adv:'Advanced: live link to Drive (optional)',saved_local:'Saved on this phone. Tap Update, then Ask Claude, to sync it.',nav_home:'Home',nav_apps:'Pipeline',nav_cal:'Calendar',nav_team:'AI team'},
 ar:{
 app:'رحلة ما بعد الدكتوراه',home:'الرئيسية',apps:'الطلبات',cal:'التقويم',team:'فريق الذكاء',decide:'القرارات',update:'تحديث',
 hello_m:'صباح الخير',hello_a:'طاب يومك',hello_e:'مساء الخير',live_n:'طلبات جارية',
@@ -375,11 +376,11 @@ setup_t:'افتح رحلتك',setup_s:'طلباتك محفوظة مشفّرة. �
 install:'تثبيت التطبيق',install_ios:'في iPhone: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».',
 saved_q:'حُفظ في الهاتف وسيُرسل عند الاتصال.',savefail:'لم يُحفظ. أعد المحاولة.',
 folders:'المجلدات والأدوات',reset:'إصلاح التطبيق',rescue:'حدث خطأ أثناء فتح التطبيق.',
-since:'منذ آخر تحديث',saved:'حُفظ',adv:'متقدم: رابط مباشر إلى Drive (اختياري)',saved_local:'حُفظ في الهاتف. اضغط «تحديث» ثم Claude لمزامنته.',nav_home:'الرئيسية',nav_apps:'الطلبات',nav_cal:'التقويم',nav_team:'فريق الذكاء'}};
+since:'منذ آخر تحديث',saved:'حُفظ',docs:'الوثائق',shared:'نفسها لكل الطلبات',rounds:'المكالمات والمقابلات',refs:'المزكّون',refs_sub:'أشخاص يمكنهم كتابة رسالة توصية لك، ولأي طلبات. يحتفظ Claude بهذه القائمة ويذكّرك بموعد المتابعة.',refs_empty:'لا مزكّين بعد. أخبر Claude بأسماء ثلاثة أشخاص على الأكثر يمكنهم كتابة رسالة لك، ولأي طلبات. سيضيفهم هنا مع التذكيرات.',refs_need:'طلبات قد تحتاج رسائل',letters_need:'الرسائل',for_apps:'لـ',remind:'تذكير',r_idea:'للطلب',r_asked:'طُلب منه',r_agreed:'وافق',r_sent:'أُرسلت الرسالة',rs_planned:'لم يُحدَّد',rs_waiting:'في الانتظار',rs_booked:'محدَّد',rs_done:'تم',upd_c:'حدّثه Claude',upd_o:'جديد من ChatGPT',nav_refs:'المزكّون',ready_docs:'وثائق جاهزة',adv:'متقدم: رابط مباشر إلى Drive (اختياري)',saved_local:'حُفظ في الهاتف. اضغط «تحديث» ثم Claude لمزامنته.',nav_home:'الرئيسية',nav_apps:'الطلبات',nav_cal:'التقويم',nav_team:'فريق الذكاء'}};
 const GEO={bvp:[47.66,-2.76,'Vannes'],atout:[43.6,1.44,'Toulouse'],c4w:[63.1,21.62,'Vaasa'],humboldt:[51.2,10.4,'Germany'],esprit:[48.2,16.37,'Vienna'],cairo:[30.04,31.24,'Cairo'],mscapf:[50.85,4.35,'Brussels']};
 const START=new Date(2026,11,1),END=new Date(2027,9,1),MONTHS=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'];
 const st={lang:'en',mode:'system',screen:'home',sel:null,filter:'all',lfilter:'all',tip:'',layer:null};
-let D={tracks:[],steps:[],collab:[],sync:[],log:[],live:[],actions:[],meta:{},links:[]};
+let D={tracks:[],steps:[],collab:[],sync:[],log:[],live:[],actions:[],meta:{},links:[],referees:[]};
 let SRC=null,db=null,loaded=false,fresh=null,offline=false,conn={},installEvt=null,toastT=0,pulling=false,connErr='';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 (function(){const p=LS.get('pj-prefs',{});if(L[p.lang])st.lang=p.lang;if(['system','light','dark','amoled'].includes(p.mode))st.mode=p.mode;conn=LS.get('pj-conn',{})||{};
@@ -466,7 +467,7 @@ function top(){
 }
 function nav(){
   const pend=D.collab.filter(c=>c.type==='decision'&&c.status==='pending').length;
-  const it=(k,i)=>`<button data-go="${k}" aria-current="${st.screen===k||(k==='apps'&&st.screen==='detail')||(k==='team'&&st.screen==='decide')?'page':'false'}" aria-label="${esc(T(k))}">${ic(i)}<span class="lab">${esc(T('nav_'+k))}</span></button>`;
+  const it=(k,i)=>`<button data-go="${k}" aria-current="${st.screen===k||(k==='apps'&&(st.screen==='detail'||st.screen==='refs'))||(k==='team'&&st.screen==='decide')?'page':'false'}" aria-label="${esc(T(k))}">${ic(i)}<span class="lab">${esc(T('nav_'+k))}</span></button>`;
   $('nav').innerHTML=it('home','house')+it('apps','briefcase')+`<button class="fabwrap" data-layer="update" aria-label="${esc(T('update'))}"><span class="fab press">${ic('arrows-clockwise')}</span><span class="lab">${esc(T('update'))}</span></button>`+it('cal','calendar-dots')+it('team','users-three').replace('</span></button>',`</span>${pend?'<span class="dotb"></span>':''}</button>`);
 }
 /* ---------- home ---------- */
@@ -490,14 +491,17 @@ function home(){
   const stat=(n,l,i,go)=>`<button class="g stat press" ${go?`data-go="${go}"`:''}>${ic(i)}<b class="num">${n}</b><span>${esc(T(l))}</span></button>`;
   const stats=`<div class="stats">${stat(sent,'st_sent','paper-plane-tilt','apps')}${stat(rep,'st_rep','chat-circle-dots','apps')}${stat(live.length,'st_live','rocket-launch','apps')}${stat(pend.length,'st_dec','scales','decide')}</div>`;
   const order=D.tracks.slice().sort((a,b)=>{const r=x=>x.kind==='main'&&(x.stage||0)>=1?0:x.kind==='main'?1:x.kind==='side'?2:3;return r(a)-r(b)||(a.order||0)-(b.order||0)});
-  const scroller=`<div class="hs">${order.map(k=>`<button class="g mini press" data-open="${esc(k.id)}"><div class="r"><span style="display:flex;align-items:center;gap:8px">${flag(k.flag,26)}<span class="faint" style="font-size:12px">${esc(k.country||'')}</span></span>${ring(k)}</div><div class="c clamp1">${esc(placeOf(k))}</div><div class="p clamp2">${esc(k.name)}</div><div style="margin-top:auto;padding-top:6px">${statusPill(k)}</div></button>`).join('')}</div>`;
+  const scroller=`<div class="hs">${order.map(k=>`<button class="g mini press" data-open="${esc(k.id)}"><div class="r"><span style="display:flex;align-items:center;gap:8px">${flag(k.flag,26)}<span class="faint" style="font-size:12px">${esc(k.country||'')}</span></span>${ring(k)}</div><div class="c clamp1">${esc(placeOf(k))}</div><div class="p clamp2">${esc(k.name)}</div>${(k.docs||[]).length?`<div class="faint" style="font-size:11.5px">${k.docs.filter(x=>x.done).length}/${k.docs.length} ${esc(T('ready_docs'))}</div><div class="meter"><i style="width:${Math.round(100*k.docs.filter(x=>x.done).length/k.docs.length)}%"></i></div>`:''}<div style="margin-top:auto;padding-top:6px">${statusPill(k)}</div></button>`).join('')}</div>`;
   const ai=aiDuo();
   const fresh7=D.tracks.filter(k=>k.kind==='main'&&(k.stage||0)===0&&days(k.found)!=null&&days(k.found)>=-7);
   const nw=fresh7.length?`<div class="sec"><h2>${ic('sparkle')}${esc(T('new_week'))}</h2></div><div class="g list">${fresh7.map(k=>`<button class="row press" data-open="${esc(k.id)}">${flag(k.flag,34)}<span class="tx"><span class="t">${esc(k.name)}</span><br><span class="s">${esc(k.payShort||'')}${k.chanceShort?' · '+esc(k.chanceShort):''}</span></span>${ic('caret-right','chev flip')}</button>`).join('')}</div>`:'';
-  const cu=open.slice(0,5).map(s=>{const k=D.tracks.find(t=>t.id===s.track),d=days(s.due);
-    return `<button class="row press" data-open="${esc(s.track)}"><span class="date ${d<=2?'urg':''}"><b class="num">${esc(fmt(s.due,{day:'numeric'}))}</b><small>${esc(fmt(s.due,{month:'short'}))}</small></span><span class="tx"><span class="t">${esc(s.title)}</span><br><span class="s">${k?esc(k.short):''}${s.owner?' · '+esc(s.owner):''}</span></span>${ic('caret-right','chev flip')}</button>`}).join('');
+  const items=[...open.map(s=>({date:s.due,title:s.title,track:s.track,who:s.owner})),...dated().filter(e=>days(e.date)>=-7)].sort((a,b)=>a.date.localeCompare(b.date));
+  const cu=items.slice(0,5).map(s=>{const k=D.tracks.find(t=>t.id===s.track),d=days(s.date);
+    return `<button class="row press" ${s.kind==='ref'?'data-go="refs"':`data-open="${esc(s.track)}"`}><span class="date ${d<=2?'urg':''}"><b class="num">${esc(fmt(s.date,{day:'numeric'}))}</b><small>${esc(fmt(s.date,{month:'short'}))}</small></span><span class="tx"><span class="t">${esc(s.title)}</span><br><span class="s">${k?esc(k.short):''}${s.who?' · '+esc(s.who):''}</span></span>${ic('caret-right','chev flip')}</button>`}).join('');
   const dec=pend.length?`<button class="g pad press" style="display:flex;gap:12px;align-items:center;width:100%;margin-top:12px" data-go="decide"><span class="ico">${ic('scales')}</span><span class="tx" style="flex:1;min-width:0;display:block"><span class="t" style="font-weight:600;display:block">${pend.length} ${esc(T('dec_wait'))}</span><span class="s clamp1">${esc(pend[0].text)}</span></span><span class="btn b-pri" style="min-height:36px;padding:0 14px">${esc(T('decide_now'))}</span></button>`:'';
-  return `${hero}${stats}${dec}
+  const R=D.referees||[];const rdue=R.filter(r=>r.remindOn&&r.status!=='sent'&&days(r.remindOn)<=0).length;
+  const refc=`<button class="g pad press" style="display:flex;gap:12px;align-items:center;width:100%;margin-top:12px" data-go="refs"><span class="ico">${ic('envelope-simple')}</span><span class="tx" style="flex:1;min-width:0;display:block"><span class="t" style="font-weight:600;display:block">${esc(T('refs'))}${R.length?' · '+R.length:''}</span><span class="s clamp1">${rdue?rdue+' '+esc(T('remind')):R.length?R.map(r=>r.name).join(', '):esc(T('refs_need'))+': '+D.tracks.filter(k=>k.letters&&!/^none/i.test(k.letters)&&k.letters!=='—').map(k=>k.short).join(', ')}</span></span>${ic('caret-right','chev flip')}</button>`;
+  return `${hero}${stats}${dec}${refc}
   <div class="sec"><h2>${ic('briefcase')}${esc(T('your_apps'))}</h2><button class="link" data-go="apps">${esc(T('see_all'))}${ic('caret-right','s flip')}</button></div>${scroller}
   <div class="sec"><h2>${ic('users-three')}${esc(T('ai_team'))}</h2><button class="link" data-go="team">${esc(T('see_all'))}${ic('caret-right','s flip')}</button></div>${ai}
   ${nw}
@@ -551,6 +555,7 @@ function detailScreen(){
     <div class="hchips">${k.deadline?`<span class="hchip">${ic('calendar-dots')}${esc(fmt(k.deadline))}</span>`:''}<span class="hchip">${ic('timer')}${d==null?esc(T('rolling')):d<0?esc(T('closed')):`${d} ${esc(T('days'))}`}</span>${k.months&&k.months!=='—'?`<span class="hchip">${ic('clock')}<bdi>${esc(k.months)}</bdi> ${esc(T('months'))}</span>`:''}${k.payShort?`<span class="hchip">${ic('currency-eur')}<bdi>${esc(k.payShort)}</bdi></span>`:''}</div></div>
     ${k.next?`<div class="nextc">${ic('rocket-launch')}<div><b>${esc(k.next)}</b></div></div>`:''}
     <div class="sec"><h2>${ic('list-checks')}${esc(T('h_stand'))}</h2>${badge}</div><div class="g pad">${stepper(k)}${o.subject?`<p class="note" style="display:flex;gap:8px;align-items:flex-start">${ic('envelope-simple','s')}<span>${esc(o.subject)}</span></p>`:''}</div>
+    ${docsBlock(k)}${roundsBlock(k)}
     ${pj?`<div class="sec"><h2>${ic('target')}${esc(T('h_project'))}</h2></div><div class="proj"><b>${esc(pj.title)}</b><p>${esc(pj.summary)}</p>${pj.role?`<div class="role"><b style="display:inline;font-size:13.5px">${esc(T('myrole'))}:</b> <bdi>${esc(pj.role)}</bdi></div>`:''}</div>`:k.summary?`<div class="g pad" style="margin-top:12px"><p style="font-size:14px">${esc(k.summary)}</p></div>`:''}
     ${sup?`<div class="sec"><h2>${ic('identification-card')}${esc(T('supervisor'))}</h2></div><div class="g pad"><div style="display:flex;gap:14px;align-items:center"><span class="av">${esc(sup.initials||'?')}</span><div style="flex:1"><b style="font-size:17px;font-weight:600">${esc(sup.name)}</b><div class="muted" style="font-size:13px">${esc(sup.title||'')}</div><div class="faint" style="font-size:12.5px">${esc(sup.org||'')}</div></div></div>
       ${(sup.work||[]).length?`<p class="lab2">${esc(T('theirwork'))}</p>${sup.work.map(w=>`<div class="work"><b>${esc(w.t)}</b><p>${esc(w.d)}</p></div>`).join('')}`:''}
@@ -558,12 +563,43 @@ function detailScreen(){
       ${sup.email?`<div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><span class="muted" style="display:flex;gap:6px;align-items:center;font-size:13px;flex:1">${ic('at','s')}${esc(sup.email)}</span><button class="mini-btn press" data-copy="${esc(sup.email)}">${ic('copy','s')}${esc(T('copy'))}</button></div>`:''}</div>`
      :k.supervisor?`<div class="g pad" style="margin-top:12px"><dl class="facts">${F('supervisor',k.supervisor)}</dl></div>`:''}
     ${(k.fit||[]).length?`<div class="sec"><h2>${ic('lightbulb')}${esc(T('h_fit'))}</h2></div><div class="g pad"><ul class="fit">${k.fit.map(x=>`<li>${ic('check-circle')}<span>${esc(x)}</span></li>`).join('')}</ul></div>`:''}
+    ${lettersBlock(k)}
     <div class="sec"><h2>${ic('medal')}${esc(T('chances'))}</h2></div><div class="g pad"><div class="chance"><span class="ico">${ic('target')}</span><b>${esc(k.chanceShort||k.chance||'')}</b></div>${k.chanceShort&&k.chance?`<p class="muted" style="font-size:13.5px;margin-top:10px">${esc(k.chance)}</p>`:''}${k.odds?`<p class="faint" style="font-size:13px;margin-top:6px">${esc(k.odds)}</p>`:''}</div>
     <div class="sec"><h2>${ic('info')}${esc(T('h_facts'))}</h2></div><div class="g pad" style="padding-top:4px;padding-bottom:4px"><dl class="facts">${F('runby',k.runBy)}${F('deadline',k.deadline?fmt(k.deadline)+' '+(k.deadlineTime||'')+(k.target?' · '+T('aim')+' '+fmt(k.target):''):k.deadlineNote)}${F('pay',k.pay)}${F('letters',k.letters)}${F('where',[k.city,k.country].filter(Boolean).join(', '))}</dl></div>
     <div class="sec"><h2>${ic('list-checks')}${esc(T('steps'))}</h2></div><div class="g pad" style="padding-top:4px;padding-bottom:4px">
     ${ss.map(s=>`<label class="step ${s.done?'done':''}"><input type="checkbox" data-step="${esc(s.id)}" ${s.done?'checked':''}><span class="box">${ic('check')}</span><span><span class="t">${esc(s.title)}</span><br><span class="s">${esc(s.owner||'')}${s.due?' · '+esc(fmt(s.due)):''}${s.done&&s.doneAt?' · ✓ '+esc(fmt(s.doneAt)):''}</span></span></label>`).join('')||`<p class="empty">${esc(T('none'))}</p>`}</div>
     <div class="sec"><h2>${ic('file-pdf')}${esc(T('files'))}</h2></div><div class="g list">${Ls(k.files,'file-text')||`<p class="empty">${esc(T('none'))}</p>`}</div>
     <div class="sec"><h2>${ic('link')}${esc(T('links'))}</h2></div><div class="g list">${Ls(k.links,'globe-hemisphere-east')||`<p class="empty">${esc(T('none'))}</p>`}</div>`;
+}
+function docsBlock(k){
+  const ds=k.docs||[];if(!ds.length)return '';const n=ds.filter(x=>x.done).length;
+  return `<div class="sec"><h2>${ic('clipboard-text')}${esc(T('docs'))}</h2><span class="pill ${n===ds.length?'p-ok':'p-mute'}">${n}/${ds.length}</span></div><div class="g pad" style="padding-top:4px;padding-bottom:4px">${ds.map(x=>`<label class="step ${x.done?'done':''}"><input type="checkbox" data-doc="${esc(k.id)}--${esc(x.id)}" ${x.done?'checked':''}><span class="box">${ic('check')}</span><span><span class="t">${esc(x.t)}</span>${x.note||x.shared?`<br><span class="s">${esc(x.note||'')}${x.shared?(x.note?' · ':'')+esc(T('shared')):''}</span>`:''}</span></label>`).join('')}</div>`;
+}
+function roundsBlock(k){
+  const rs=k.rounds||[];if(!rs.length)return '';
+  return `<div class="sec"><h2>${ic('video-camera')}${esc(T('rounds'))}</h2></div><div class="g list">${rs.map(r=>{const d=r.date?days(r.date):null;
+    return `<div class="row"><span class="date ${d!=null&&d>=0&&d<=3?'urg':''}">${r.date?`<b class="num">${esc(fmt(r.date,{day:'numeric'}))}</b><small>${esc(fmt(r.date,{month:'short'}))}</small>`:ic('clock')}</span><span class="tx"><span class="t">${esc(r.t)}</span>${r.note?`<br><span class="s">${esc(r.note)}</span>`:''}</span><span class="pill ${r.status==='done'?'p-ok':r.status==='booked'?'p-new':'p-wait'}">${esc(T('rs_'+(r.status||'planned')))}</span></div>`}).join('')}</div>`;
+}
+function refPill(r){return `<span class="pill ${r.status==='sent'?'p-ok':r.status==='agreed'?'p-new':r.status==='asked'?'p-wait':'p-mute'}">${esc(T('r_'+(r.status||'idea')))}</span>`}
+function lettersBlock(k){
+  const rs=(D.referees||[]).filter(r=>(r.for||[]).includes(k.id));
+  if(!k.letters&&!rs.length)return '';
+  return `<div class="sec"><h2>${ic('envelope-simple')}${esc(T('letters_need'))}</h2><button class="link" data-go="refs">${esc(T('refs'))}${ic('caret-right','s flip')}</button></div><div class="g pad"><p style="font-size:14px">${esc(k.letters||'—')}</p>${rs.map(r=>`<div class="row" style="padding-bottom:0;border:0;min-height:0">${esc(r.name)}<span style="flex:1"></span>${refPill(r)}</div>`).join('')}</div>`;
+}
+function refsScreen(){
+  const R=D.referees||[];
+  const need=D.tracks.filter(k=>k.letters&&!/^none/i.test(k.letters)&&k.letters!=='—');
+  const list=R.length?`<div class="g list">${R.map(r=>{const d=r.remindOn?days(r.remindOn):null;
+    return `<div class="row" style="align-items:flex-start"><span class="av" style="width:44px;height:44px;border-radius:14px;font-size:15px">${esc((r.name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join(''))}</span><span class="tx"><span class="t">${esc(r.name)}</span><br><span class="s">${esc(r.role||'')}</span><br><span class="s">${esc(T('for_apps'))}: ${(r.for||[]).map(id=>{const k=D.tracks.find(t=>t.id===id);return esc(k?k.short:id)}).join(', ')}</span>${r.remindOn&&r.status!=='sent'?`<br><span class="s" style="color:${d!=null&&d<=0?'var(--bad)':'var(--ink2)'}">${esc(T('remind'))}: ${esc(fmt(r.remindOn))}</span>`:''}${r.email?`<br><button class="mini-btn press" style="margin-top:6px" data-copy="${esc(r.email)}">${ic('copy','s')}${esc(r.email)}</button>`:''}</span>${refPill(r)}</div>`}).join('')}</div>`
+   :`<div class="g pad" style="display:flex;gap:12px;align-items:flex-start"><span class="ico">${ic('users-three')}</span><p style="font-size:14px">${esc(T('refs_empty'))}</p></div>`;
+  return `<p class="faint" style="font-size:13px;margin:0 2px 12px">${esc(T('refs_sub'))}</p>${list}
+  ${need.length?`<div class="sec"><h2>${ic('envelope-simple')}${esc(T('refs_need'))}</h2></div><div class="g list">${need.map(k=>`<button class="row press" data-open="${esc(k.id)}">${flag(k.flag,30)}<span class="tx"><span class="t">${esc(k.name)}</span><br><span class="s">${esc(T('letters_need'))}: ${esc(k.letters)}</span></span>${ic('caret-right','chev flip')}</button>`).join('')}</div>`:''}`;
+}
+function dated(){
+  const ev=[];
+  D.tracks.forEach(k=>(k.rounds||[]).filter(r=>r.date&&r.status!=='done').forEach(r=>ev.push({date:r.date,title:r.t,track:k.id,who:'',kind:'round'})));
+  (D.referees||[]).filter(r=>r.remindOn&&r.status!=='sent').forEach(r=>ev.push({date:r.remindOn,title:T('remind')+': '+r.name,track:(r.for||[])[0],who:'Ahmed',kind:'ref'}));
+  return ev;
 }
 /* ---------- calendar ---------- */
 function calScreen(){
@@ -572,7 +608,7 @@ function calScreen(){
     const ds=D.steps.filter(s=>s.track===k.id&&s.due).map(s=>`<button class="tdot${s.done?' done':''}" style="left:${pct(pd(s.due))}%" data-tip="${esc(k.short)}: ${esc(s.title)}, ${esc(fmt(s.due))}" aria-label="${esc(s.title)}"></button>`).join('');
     const dl=k.deadline?`<button class="tdot dl" style="left:${pct(pd(k.deadline))}%" data-tip="${esc(k.short)}: ${esc(T('deadline'))} ${esc(fmt(k.deadline))} ${esc(k.deadlineTime||'')}" aria-label="${esc(T('deadline'))}"></button>`:'';
     return `<div class="lane"><b>${esc(k.short)}</b><div class="trk"><div class="tbar" style="left:${a}%;width:${Math.max(1,b-a)}%"></div>${ds}${dl}<div class="today" style="left:${t}%"></div></div></div>`}).join('');
-  const ev=[...D.steps.filter(s=>s.due&&!s.done).map(s=>({date:s.due,title:s.title,track:s.track,who:s.owner,dl:false})),...D.tracks.filter(k=>k.deadline).map(k=>({date:k.deadline,title:T('deadline')+' '+(k.deadlineTime||''),track:k.id,who:'',dl:true}))].filter(e=>days(e.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
+  const ev=[...D.steps.filter(s=>s.due&&!s.done).map(s=>({date:s.due,title:s.title,track:s.track,who:s.owner,dl:false})),...D.tracks.filter(k=>k.deadline).map(k=>({date:k.deadline,title:T('deadline')+' '+(k.deadlineTime||''),track:k.id,who:'',dl:true})),...dated()].filter(e=>days(e.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
   let lastM='';
   const ag=ev.map(e=>{const m=fmt(e.date,{month:'long',year:'numeric'}),k=D.tracks.find(t=>t.id===e.track);const head=m!==lastM?`${lastM?'</div>':''}<p class="mhead">${esc(m)}</p><div class="g list">`:'';lastM=m;
     return head+`<button class="row press" data-open="${esc(e.track)}"><span class="date ${e.dl?'urg':''}"><b class="num">${esc(fmt(e.date,{day:'numeric'}))}</b><small>${esc(fmt(e.date,{weekday:'short'}))}</small></span><span class="tx"><span class="t">${k?esc(k.short)+': ':''}${esc(e.title)}</span><br><span class="s">${esc(e.who||'')}${e.who?' · ':''}${days(e.date)} ${esc(T('days'))}</span></span></button>`}).join('')+(lastM?'</div>':'');
@@ -612,6 +648,7 @@ function myChanges(){
   const out=[];
   D.steps.filter(s=>s.doneAt&&(SRC==='db'?days(s.doneAt)>=-2:(s._at||0)>since)).forEach(s=>{const k=D.tracks.find(t=>t.id===s.track);out.push(`- ${s.done?'ticked':'unticked'}: ${s.title}${k?' ('+k.short+')':''}`)});
   D.collab.filter(c=>c.type==='decision'&&c.status==='decided'&&(SRC==='db'?days(c.decidedAt)>=-2:(c._at||0)>since)).forEach(c=>out.push(`- decided: ${c.text} → ${c.choice}`));
+  const seen={};D.tracks.forEach(k=>(k.docs||[]).filter(x=>x._at&&x._at>since&&!seen[x.id]).forEach(x=>{seen[x.id]=1;out.push(`- document ${x.done?'ready':'not ready'}: ${x.t}${x.shared?'':' ('+k.short+')'}`)}));
   return out;
 }
 function msgFor(who){
@@ -672,7 +709,7 @@ function render(){
     let html;
     if(SRC==='remote'&&!loaded&&!(pulling&&(conn.api||conn.key)))html=setupScreen();
     else if(!loaded)html=`<p class="empty">…</p>`;
-    else html=st.screen==='home'?home():st.screen==='apps'?appsScreen():st.screen==='detail'?detailScreen():st.screen==='cal'?calScreen():st.screen==='decide'?decideScreen():teamScreen();
+    else html=st.screen==='home'?home():st.screen==='apps'?appsScreen():st.screen==='detail'?detailScreen():st.screen==='cal'?calScreen():st.screen==='decide'?decideScreen():st.screen==='refs'?refsScreen():teamScreen();
     $('main').innerHTML=html;layer();
   }catch(err){rescue(err)}
 }
@@ -680,9 +717,9 @@ function rescue(err){
   $('main').innerHTML=`<div class="g rescue"><p style="font-weight:600">${esc(T('rescue'))}</p><p class="note">${esc(String(err&&err.message||err))}</p><button class="btn b-pri press" style="margin-top:14px" data-repair="1">${esc(T('reset'))}</button></div>`;
 }
 function go(s,id){const same=st.screen===s&&(!id||id===st.sel);st.screen=s;if(id)st.sel=id;st.layer=null;
-  try{const h=s==='detail'?'#app-'+st.sel:'#'+s;if(!same&&(s==='detail'||s==='decide'||st.screen!=='home'))history.pushState(null,'',h);else history.replaceState(null,'',h)}catch(e){}
+  try{const h=s==='detail'?'#app-'+st.sel:'#'+s;if(!same&&(s==='detail'||s==='decide'||s==='refs'||st.screen!=='home'))history.pushState(null,'',h);else history.replaceState(null,'',h)}catch(e){}
   render();window.scrollTo(0,0)}
-function fromHash(){const h=location.hash.slice(1),m=h.match(/^app-([a-z0-9-]+)$/);if(m){st.screen='detail';st.sel=m[1]}else if(['home','apps','cal','decide','team'].includes(h))st.screen=h;else st.screen='home'}
+function fromHash(){const h=location.hash.slice(1),m=h.match(/^app-([a-z0-9-]+)$/);if(m){st.screen='detail';st.sel=m[1]}else if(['home','apps','cal','decide','team','refs'].includes(h))st.screen=h;else st.screen='home'}
 try{fromHash()}catch(e){}
 window.addEventListener('popstate',()=>{if(st.layer){st.layer=null;layer()}fromHash();render();window.scrollTo(0,0)});
 /* ---------- data: remote (Apps Script + Drive) ---------- */
@@ -691,12 +728,19 @@ function applyActions(acts){
   (acts||[]).slice().sort((a,b)=>String(a.at).localeCompare(String(b.at))).forEach(a=>{
     const t=Date.parse(a.at)||0;if(since&&t<=since)return;
     if(a.type==='step'){const s=D.steps.find(x=>x.id===a.target);if(s){s.done=!!(a.value&&a.value.done);s.doneAt=s.done?String(a.at).slice(0,10):null;s._at=t}}
+    if(a.type==='doc'){setDoc(a.target,!!(a.value&&a.value.done),String(a.at).slice(0,10),t)}
     if(a.type==='decision'){const c=D.collab.find(x=>x.id===a.target);if(c){c.status='decided';c.choice=a.value&&a.value.choice;c.decidedAt=String(a.at).slice(0,10);c._at=t}}
   });
 }
+function setDoc(target,done,at,t){
+  const m=String(target).split('--'),tr=D.tracks.find(x=>x.id===m[0]);if(!tr||!tr.docs)return [];
+  const d0=tr.docs.find(x=>x.id===m[1]);if(!d0)return [];
+  const hit=[];D.tracks.forEach(k=>(k.docs||[]).forEach(x=>{if(x.id===d0.id&&(k===tr||d0.shared)){x.done=done;x.doneAt=done?at:null;x._at=t||Date.now();hit.push(k.id)}}));
+  return hit;
+}
 function takeSnapshot(r){
   const d=r.data||{};
-  D={tracks:d.tracks||[],steps:d.steps||[],collab:d.collab||[],sync:d.sync||[],log:d.log||[],meta:d.meta||{},links:d.links||[],live:r.live||[],actions:r.actions||[]};
+  D={tracks:d.tracks||[],steps:d.steps||[],collab:d.collab||[],sync:d.sync||[],log:d.log||[],meta:d.meta||{},links:d.links||[],referees:d.referees||[],live:r.live||[],actions:r.actions||[]};
   applyActions(D.actions);
   const mu=D.meta&&D.meta.actionsMergedUntil?Date.parse(D.meta.actionsMergedUntil):0;
   let q=LS.get('pj-queue',[]);if(mu){const k=q.filter(a=>(Date.parse(a.at)||0)>mu);if(k.length!==q.length){q=k;LS.set('pj-queue',q)}}
@@ -721,7 +765,10 @@ async function pullStatic(){
 async function pull(quiet){
   if(!conn.api&&!conn.key)return;
   pulling=true;
-  try{const r=conn.api?await call({a:'data'}):await pullStatic();takeSnapshot(r);LS.set('pj-cache',{at:Date.now(),r});fresh=Date.now();offline=false;loaded=true;connErr='';pulling=false;render();flush();return true}
+  try{const r=conn.api?await call({a:'data'}):await pullStatic();takeSnapshot(r);
+    try{const sig=String((D.meta&&D.meta.version)||'')+'|'+(r.patches||[]).join(',');const lastO=(D.live||[]).filter(x=>x.who==='ChatGPT')[0];const prev=LS.get('pj-seen',null);
+      if(prev&&prev.sig!==sig)setTimeout(()=>toast(T('upd_c')),400);else if(prev&&lastO&&lastO.name!==prev.o)setTimeout(()=>toast(T('upd_o')+': '+lastO.name.replace(/\.md$/,'')),400);
+      LS.set('pj-seen',{sig,o:lastO?lastO.name:''})}catch(e){}LS.set('pj-cache',{at:Date.now(),r});fresh=Date.now();offline=false;loaded=true;connErr='';pulling=false;render();flush();return true}
   catch(e){pulling=false;offline=!navigator.onLine||!(e&&e.error);connErr=T('conn_bad')+(e&&e.error==='wrong_key'?': '+T('wrong_key'):e&&e.error==='no_key_set'?': '+T('no_key'):'');const m=$('connmsg');if(m)m.textContent=connErr;if(loaded||!quiet)render();if(st.layer)layer();return false}
 }
 async function flush(){
@@ -732,6 +779,7 @@ async function flush(){
 async function act(type,target,value){
   const a={type,target,value,at:nowIso()};
   if(SRC==='db'){
+    if(type==='doc'){const hit=setDoc(target,value.done,stamp());for(const id of hit){const k=D.tracks.find(x=>x.id===id);await db.doc('tracks/'+id).update({docs:k.docs.map(x=>{const c=Object.assign({},x);delete c._at;return c})})}return}
     if(type==='step')await db.doc('steps/'+target).update(value.done?{done:true,doneAt:stamp()}:{done:false,doneAt:null});
     else await db.doc('collab/'+target).update({status:'decided',choice:value.choice,decidedAt:stamp()});
     return;
@@ -772,6 +820,7 @@ document.addEventListener('click',async e=>{
   if((el=q('[data-repair]'))){try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(err){}try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}catch(err){}LS.del('pj-cache');location.reload();return}
 });
 document.addEventListener('change',async e=>{
+  const dc=e.target.closest('[data-doc]');if(dc){try{await act('doc',dc.dataset.doc,{done:dc.checked})}catch(err){dc.checked=!dc.checked;toast(T('savefail'))}return}
   const c=e.target.closest('[data-step]');if(!c)return;
   try{await act('step',c.dataset.step,{done:c.checked})}catch(err){c.checked=!c.checked;toast(T('savefail'))}
 });
@@ -794,6 +843,7 @@ applyPrefs();
     db.collection('log').orderBy('date','desc').limit(60).onSnapshot(s=>{D.log=s.docs.map(d=>Object.assign({id:d.id},d.data()));R()},()=>{});
     db.collection('collab').orderBy('order').onSnapshot(s=>{D.collab=s.docs.map(d=>Object.assign({id:d.id},d.data()));R()},()=>{});
     db.collection('sync').orderBy('n','desc').limit(80).onSnapshot(s=>{D.sync=s.docs.map(d=>Object.assign({id:d.id},d.data()));R()},()=>{});
+    db.collection('referees').onSnapshot(s=>{D.referees=s.docs.map(d=>Object.assign({id:d.id},d.data()));R()},()=>{});
     db.collection('meta').onSnapshot(s=>{const m=s.docs.find(d=>d.id==='app');if(m){const v=m.data();D.links=v.links||D.links;D.meta=Object.assign(D.meta,v.meta||{})}R()},()=>{});
     return;
   }
