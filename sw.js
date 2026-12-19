@@ -1,5 +1,5 @@
 /* Postdoc journey service worker: the app opens offline; your data is never cached here (it comes by POST from your own Apps Script). */
-const V = 'pj-1.0.0';
+const V = 'pj-1.3.0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070d1a">
+<meta name="theme-color" content="#0B1730">
 <meta name="description" content="Track postdoctoral fellowship applications with Claude and ChatGPT.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -13,7 +13,7 @@
 <title>Postdoc journey</title>
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&family=Noto+Naskh+Arabic:wght@500..700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
 --bg:#070d1a;--ink:#eef2f8;--ink2:#aab5c9;--ink3:#7f8aa0;
@@ -302,6 +302,47 @@ details.msg pre{white-space:pre-wrap;font:12px/1.5 Lexend,system-ui,sans-serif;c
 .rescue{max-width:520px;margin:15vh auto;padding:24px;text-align:center}
 @media(min-width:900px){main{padding-top:20px}.mini{flex-basis:250px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Academic dossier (v1.3): university navy, ivory, gold, serif headings ===== */
+:root{color-scheme:dark;--bg:#0B1730;--ink:#F3EEE3;--ink2:#A9B2C6;--ink3:#8590a6;--navy:#9DB4E8;--brown:#D9B87C;--gold:#C9A66B;--goldt:#D9B87C;
+--glass:rgba(255,255,255,.05);--glass2:rgba(255,255,255,.085);--line:rgba(255,255,255,.13);--sep:rgba(255,255,255,.08);--hi:inset 0 1px 0 rgba(255,255,255,.08);--shadow:0 12px 30px rgba(0,0,0,.30);
+--bar:rgba(11,23,48,.72);--sheet:rgba(13,26,52,.96);--field:rgba(255,255,255,.06);--orb1:rgba(47,79,156,.45);--orb2:rgba(201,166,107,.16);--orb3:rgba(47,79,156,.20);
+--crest:#002147;--fab:linear-gradient(160deg,#0d2a5c,#002147);--serif:"Source Serif 4","Noto Naskh Arabic",Georgia,serif}
+:root[data-mode=light]{color-scheme:light;--bg:#F5F1E8;--ink:#14213D;--ink2:#5B6478;--ink3:#7a8294;--navy:#1F3B73;--brown:#8A6A34;--gold:#B08D57;--goldt:#8A6A34;
+--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.80);--line:rgba(255,255,255,.95);--sep:rgba(20,33,61,.09);--hi:inset 0 1px 0 #fff;--shadow:0 10px 26px rgba(20,33,61,.08);
+--bar:rgba(245,241,232,.82);--sheet:rgba(250,247,240,.97);--field:rgba(20,33,61,.05);--orb1:rgba(59,91,169,.20);--orb2:rgba(176,141,87,.18);--orb3:rgba(59,91,169,.10);--crest:#002147;--fab:linear-gradient(160deg,#123a7a,#002147)}
+:root[data-mode=amoled]{--bg:#000;--glass:rgba(255,255,255,.04);--glass2:rgba(255,255,255,.07);--line:rgba(255,255,255,.10);--sep:rgba(255,255,255,.07);--shadow:none;--bar:rgba(0,0,0,.82);--sheet:rgba(6,10,20,.97);--orb1:rgba(47,79,156,.22);--orb2:rgba(201,166,107,.08);--orb3:rgba(47,79,156,.08)}
+body{font-family:Inter,system-ui,sans-serif}
+html[dir=rtl] body{font-family:"Readex Pro",Inter,system-ui,sans-serif}
+.top h1,.sec h2,.hero .name,.hero .days b,.mini .c,.stat b,.sheet h2,.ai .h,.date b{font-family:var(--serif);letter-spacing:0}
+.top .t2 h1{font-size:18px;font-weight:600;white-space:normal;line-height:1.2;overflow:visible}
+.me{border-radius:8px 8px 22px 22px;width:42px;height:48px;background:var(--crest);border:1.5px solid var(--gold);color:#F7F3EA;font-family:var(--serif);font-weight:600;box-shadow:0 6px 16px rgba(0,33,71,.25)}
+.g{-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.hero{color:var(--ink);background:linear-gradient(150deg,var(--glass2),var(--glass));border:1px solid var(--line);box-shadow:var(--hi),var(--shadow);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);padding-top:20px}
+.hero::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;background:var(--gold);border-radius:0 0 2px 2px}
+.hero .kick{text-transform:uppercase;letter-spacing:.14em;font-size:10.5px;font-weight:600;color:var(--goldt);opacity:1}
+.hero .name{font-size:21px}.hero .sub{color:var(--ink2);opacity:1}.hero .days span{color:var(--ink2);opacity:1}.hero .days b{font-size:48px;font-weight:600}
+.segs i{background:var(--field);height:4px}.segs i.f{background:var(--navy)}.segs i.c{background:var(--gold)}
+.move{background:var(--field);border:1px solid var(--sep)}.move .i{--duo:var(--gold);color:var(--navy)}
+.sec h2{font-size:17px;font-weight:600}.sec h2 .i{--duo:var(--gold);color:var(--navy)}
+.stat .i{--duo:var(--gold);color:var(--navy)}
+.mini{position:relative;overflow:hidden}.mini::after{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;background:var(--gold);opacity:.8}
+.fab{background:var(--fab);border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--gold),0 10px 24px rgba(0,33,71,.35)}.fab .i{--duo:var(--gold)}
+.b-pri{background:var(--fab);color:#F7F3EA;box-shadow:0 0 0 1px var(--gold) inset}
+.b-claude{background:linear-gradient(150deg,#123a7a,#002147);color:#F7F3EA;box-shadow:0 0 0 1px var(--gold) inset}
+.b-gpt{background:var(--field);color:var(--ink);border:1px solid var(--line)}
+.ai.claude .h{color:var(--goldt)}.ai.gpt .h{color:var(--navy)}
+.tl{position:relative;padding-inline-start:26px}
+.tl::before{content:"";position:absolute;top:18px;bottom:18px;inset-inline-start:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--navy),var(--gold));opacity:.6}
+.tl .row{position:relative}
+.tl .row::before{content:"";position:absolute;inset-inline-start:-16px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);border:2px solid var(--navy)}
+.tl .row:has(.urg)::before{border-color:var(--gold)}
+.feedn .row{position:relative;padding-inline-start:12px}
+.feedn .row::before{content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--navy)}
+.feedn .row.w-c::before{background:var(--gold)}.feedn .row.w-a::before{background:var(--ok)}
+main.enter>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animation-delay:.08s}main.enter>*:nth-child(4){animation-delay:.12s}main.enter>*:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 </style>
 <header class="top" id="top"></header>
 <main id="main"><p class="empty">…</p></main>
@@ -334,18 +375,18 @@ ledger:'What the assistants did',ledger_sub:'Done, Verified and Resolved really 
 discovery:'Found',agreement:'Agreed',disagreement:'Settled',recommendation:'Advice',blocker:'Blocked',task:'Delegated',
 done:'Done',verified:'Verified',resolved:'Resolved',proposed:'Proposed',pending:'Pending',
 logbook:'Logbook',synch:'Sync history',live_feed:'Live from your Drive',live_sub:'The newest files both assistants saved in the sync log.',
-role_c:'Coordinates and reviews',role_o:'Drafts and researches',ask_c:'Ask Claude to update',ask_o:'Ask ChatGPT to update',
-upd_t:'Update both assistants',upd_s:'Each button copies a ready message and opens the chat. Paste it and send.',
+role_c:'Coordinates and reviews',role_o:'Drafts and researches',ask_c:'Update now',ask_o:'Open ChatGPT',
+upd_t:'Update',upd_s:'Claude refreshes the app in the background, usually within the hour, and sends a notification to your phone.',req_ok:'Update requested',req_s:'requested at',req_none:'Connect the live link in Settings so Update can run in the background.',gpt_hint:'ChatGPT works when you open it. Just send: update',whatsnew:'New updates',gotit:'Got it',
 msg_prev:'See the message',refresh:'Refresh this app',refreshed:'Updated',ago_now:'just now',ago_m:'min ago',ago_h:'h ago',never:'not yet',
 settings:'Settings',mode:'Mode',m_system:'Phone',m_light:'Light',m_dark:'Dark',m_amoled:'AMOLED',language:'Language',
-chats:'Your chats',chats_sub:'Paste the links of your Claude and ChatGPT chats so the Update buttons open them.',c_link:'Claude chat link',o_link:'ChatGPT chat link',
+chats:'Your chats',chats_sub:'Optional: paste your ChatGPT chat link so Open ChatGPT goes straight to it.',c_link:'Claude chat link',o_link:'ChatGPT chat link',
 conn:'Your private key',conn_sub:'Your data travels encrypted. Open the private link Claude gave you once, or paste the key here.',api:'Apps Script link',key:'Your key',save:'Save and connect',disc:'Disconnect',
 conn_ok:'Connected',conn_bad:'Could not connect',wrong_key:'The key is wrong.',no_key:'The key is not set in Apps Script yet.',offline:'Offline, showing saved data',
 setup_t:'Unlock your journey',setup_s:'Your applications are stored encrypted. Open the private link from Claude once, or paste your key below. Only this phone keeps it.',
 install:'Install the app',install_ios:'On iPhone: tap Share, then Add to Home Screen.',
 saved_q:'Saved on this phone. It will be sent when you are online.',savefail:'Not saved. Try again.',
 folders:'Folders and tools',reset:'Repair the app',rescue:'Something went wrong while opening the app.',
-since:'since your last update',saved:'Saved',docs:'Documents',shared:'Same for every application',rounds:'Calls and interviews',refs:'Referees',refs_sub:'People who can write a recommendation letter for you, and which applications they are for. Claude keeps this list and reminds you when to follow up.',refs_empty:'No referees yet. Tell Claude the names of up to three people who could write a letter for you, and for which applications. Claude adds them here, with reminders.',refs_need:'Applications that may need letters',letters_need:'Letters',for_apps:'For',remind:'Remind',r_idea:'To ask',r_asked:'Asked',r_agreed:'Agreed',r_sent:'Letter sent',rs_planned:'To schedule',rs_waiting:'Waiting',rs_booked:'Booked',rs_done:'Done',upd_c:'Updated by Claude',upd_o:'New from ChatGPT',nav_refs:'Referees',ready_docs:'documents ready',adv:'Advanced: live link to Drive (optional)',saved_local:'Saved on this phone. Tap Update, then Ask Claude, to sync it.',nav_home:'Home',nav_apps:'Pipeline',nav_cal:'Calendar',nav_team:'AI team'},
+since:'since your last update',saved:'Saved',docs:'Documents',shared:'Same for every application',rounds:'Calls and interviews',refs:'Referees',refs_sub:'People who can write a recommendation letter for you, and which applications they are for. Claude keeps this list and reminds you when to follow up.',refs_empty:'No referees yet. Tell Claude the names of up to three people who could write a letter for you, and for which applications. Claude adds them here, with reminders.',refs_need:'Applications that may need letters',letters_need:'Letters',for_apps:'For',remind:'Remind',r_idea:'To ask',r_asked:'Asked',r_agreed:'Agreed',r_sent:'Letter sent',rs_planned:'To schedule',rs_waiting:'Waiting',rs_booked:'Booked',rs_done:'Done',upd_c:'Updated by Claude',upd_o:'New from ChatGPT',nav_refs:'Referees',ready_docs:'documents ready',adv:'Advanced: live link to Drive (optional)',saved_local:'Saved on this phone. Connect the live link in Settings to sync it.',nav_home:'Home',nav_apps:'Pipeline',nav_cal:'Calendar',nav_team:'AI team'},
 ar:{
 app:'رحلة ما بعد الدكتوراه',home:'الرئيسية',apps:'الطلبات',cal:'التقويم',team:'فريق الذكاء',decide:'القرارات',update:'تحديث',
 hello_m:'صباح الخير',hello_a:'طاب يومك',hello_e:'مساء الخير',live_n:'طلبات جارية',
@@ -365,23 +406,23 @@ ledger:'ما قام به المساعدان',ledger_sub:'«منجز» و«مُت
 discovery:'اكتشافات',agreement:'اتفاق',disagreement:'خلاف محسوم',recommendation:'توصيات',blocker:'عوائق',task:'مهام مُسندة',
 done:'منجز',verified:'مُتحقَّق منه',resolved:'محسوم',proposed:'مقترح',pending:'قيد الانتظار',
 logbook:'السجل',synch:'سجل المزامنة',live_feed:'مباشرة من Drive',live_sub:'أحدث الملفات التي حفظها المساعدان في سجل المزامنة.',
-role_c:'ينسّق ويراجع',role_o:'يكتب المسودات ويبحث',ask_c:'اطلب من Claude التحديث',ask_o:'اطلب من ChatGPT التحديث',
-upd_t:'حدّث المساعدَين',upd_s:'كل زر ينسخ رسالة جاهزة ويفتح المحادثة. الصقها وأرسلها.',
+role_c:'ينسّق ويراجع',role_o:'يكتب المسودات ويبحث',ask_c:'حدّث الآن',ask_o:'افتح ChatGPT',
+upd_t:'تحديث',upd_s:'يحدّث Claude التطبيق في الخلفية، عادةً خلال ساعة، ويرسل إشعارًا إلى هاتفك.',req_ok:'تم طلب التحديث',req_s:'طُلب في',req_none:'اربط الرابط المباشر في الإعدادات ليعمل التحديث في الخلفية.',gpt_hint:'يعمل ChatGPT عندما تفتحه. أرسل فقط: update',whatsnew:'تحديثات جديدة',gotit:'حسنًا',
 msg_prev:'عرض الرسالة',refresh:'تحديث التطبيق',refreshed:'آخر تحديث',ago_now:'الآن',ago_m:'د',ago_h:'س',never:'لم يحدث بعد',
 settings:'الإعدادات',mode:'الوضع',m_system:'الهاتف',m_light:'فاتح',m_dark:'داكن',m_amoled:'أسود كامل',language:'اللغة',
-chats:'محادثاتك',chats_sub:'الصق رابطي محادثتي Claude وChatGPT ليفتحهما زرّا التحديث.',c_link:'رابط محادثة Claude',o_link:'رابط محادثة ChatGPT',
+chats:'محادثاتك',chats_sub:'اختياري: الصق رابط محادثة ChatGPT ليفتحها زر «افتح ChatGPT» مباشرة.',c_link:'رابط محادثة Claude',o_link:'رابط محادثة ChatGPT',
 conn:'مفتاحك الخاص',conn_sub:'بياناتك تنتقل مشفّرة. افتح الرابط الخاص الذي أعطاك إياه Claude مرة واحدة، أو الصق المفتاح هنا.',api:'رابط Apps Script',key:'مفتاحك',save:'حفظ واتصال',disc:'قطع الاتصال',
 conn_ok:'متصل',conn_bad:'تعذّر الاتصال',wrong_key:'المفتاح غير صحيح.',no_key:'لم يُضبط المفتاح في Apps Script بعد.',offline:'دون اتصال، تُعرض البيانات المحفوظة',
 setup_t:'افتح رحلتك',setup_s:'طلباتك محفوظة مشفّرة. افتح الرابط الخاص من Claude مرة واحدة، أو الصق مفتاحك أدناه. يحتفظ به هذا الهاتف وحده.',
 install:'تثبيت التطبيق',install_ios:'في iPhone: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».',
 saved_q:'حُفظ في الهاتف وسيُرسل عند الاتصال.',savefail:'لم يُحفظ. أعد المحاولة.',
 folders:'المجلدات والأدوات',reset:'إصلاح التطبيق',rescue:'حدث خطأ أثناء فتح التطبيق.',
-since:'منذ آخر تحديث',saved:'حُفظ',docs:'الوثائق',shared:'نفسها لكل الطلبات',rounds:'المكالمات والمقابلات',refs:'المزكّون',refs_sub:'أشخاص يمكنهم كتابة رسالة توصية لك، ولأي طلبات. يحتفظ Claude بهذه القائمة ويذكّرك بموعد المتابعة.',refs_empty:'لا مزكّين بعد. أخبر Claude بأسماء ثلاثة أشخاص على الأكثر يمكنهم كتابة رسالة لك، ولأي طلبات. سيضيفهم هنا مع التذكيرات.',refs_need:'طلبات قد تحتاج رسائل',letters_need:'الرسائل',for_apps:'لـ',remind:'تذكير',r_idea:'للطلب',r_asked:'طُلب منه',r_agreed:'وافق',r_sent:'أُرسلت الرسالة',rs_planned:'لم يُحدَّد',rs_waiting:'في الانتظار',rs_booked:'محدَّد',rs_done:'تم',upd_c:'حدّثه Claude',upd_o:'جديد من ChatGPT',nav_refs:'المزكّون',ready_docs:'وثائق جاهزة',adv:'متقدم: رابط مباشر إلى Drive (اختياري)',saved_local:'حُفظ في الهاتف. اضغط «تحديث» ثم Claude لمزامنته.',nav_home:'الرئيسية',nav_apps:'الطلبات',nav_cal:'التقويم',nav_team:'فريق الذكاء'}};
+since:'منذ آخر تحديث',saved:'حُفظ',docs:'الوثائق',shared:'نفسها لكل الطلبات',rounds:'المكالمات والمقابلات',refs:'المزكّون',refs_sub:'أشخاص يمكنهم كتابة رسالة توصية لك، ولأي طلبات. يحتفظ Claude بهذه القائمة ويذكّرك بموعد المتابعة.',refs_empty:'لا مزكّين بعد. أخبر Claude بأسماء ثلاثة أشخاص على الأكثر يمكنهم كتابة رسالة لك، ولأي طلبات. سيضيفهم هنا مع التذكيرات.',refs_need:'طلبات قد تحتاج رسائل',letters_need:'الرسائل',for_apps:'لـ',remind:'تذكير',r_idea:'للطلب',r_asked:'طُلب منه',r_agreed:'وافق',r_sent:'أُرسلت الرسالة',rs_planned:'لم يُحدَّد',rs_waiting:'في الانتظار',rs_booked:'محدَّد',rs_done:'تم',upd_c:'حدّثه Claude',upd_o:'جديد من ChatGPT',nav_refs:'المزكّون',ready_docs:'وثائق جاهزة',adv:'متقدم: رابط مباشر إلى Drive (اختياري)',saved_local:'حُفظ في الهاتف. اربط الرابط المباشر في الإعدادات لمزامنته.',nav_home:'الرئيسية',nav_apps:'الطلبات',nav_cal:'التقويم',nav_team:'فريق الذكاء'}};
 const GEO={bvp:[47.66,-2.76,'Vannes'],atout:[43.6,1.44,'Toulouse'],c4w:[63.1,21.62,'Vaasa'],humboldt:[51.2,10.4,'Germany'],esprit:[48.2,16.37,'Vienna'],cairo:[30.04,31.24,'Cairo'],mscapf:[50.85,4.35,'Brussels']};
 const START=new Date(2026,11,1),END=new Date(2027,9,1),MONTHS=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'];
 const st={lang:'en',mode:'system',screen:'home',sel:null,filter:'all',lfilter:'all',tip:'',layer:null};
 let D={tracks:[],steps:[],collab:[],sync:[],log:[],live:[],actions:[],meta:{},links:[],referees:[]};
-let SRC=null,db=null,loaded=false,fresh=null,offline=false,conn={},installEvt=null,toastT=0,pulling=false,connErr='';
+let lastScr=null,SRC=null,db=null,loaded=false,fresh=null,offline=false,conn={},installEvt=null,toastT=0,pulling=false,connErr='';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 (function(){const p=LS.get('pj-prefs',{});if(L[p.lang])st.lang=p.lang;if(['system','light','dark','amoled'].includes(p.mode))st.mode=p.mode;conn=LS.get('pj-conn',{})||{};
  try{const m=location.hash.match(/[#&]k=([^&]+)/),a=location.hash.match(/[#&]api=([^&]+)/);if(m||a){if(m)conn.key=decodeURIComponent(m[1]);if(a){const u=decodeURIComponent(a[1]);if(/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u))conn.api=u}LS.set('pj-conn',conn);history.replaceState(null,'',location.pathname+location.search+'#home')}}catch(e){}})();
@@ -403,7 +444,7 @@ const placeOf=k=>{const g=GEO[k.id];return g?g[2]:(k.city||'')};
 function applyPrefs(){
   const r=document.documentElement,m=st.mode==='amoled'?'amoled':isDark()?'dark':'light';
   r.dataset.mode=m;r.lang=st.lang;r.dir=st.lang==='ar'?'rtl':'ltr';
-  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',m==='light'?'#e8ecf3':m==='amoled'?'#000000':'#070d1a');
+  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',m==='light'?'#F5F1E8':m==='amoled'?'#000000':'#0B1730');
   LS.set('pj-prefs',{lang:st.lang,mode:st.mode});
 }
 function flag(c,w){
@@ -457,7 +498,7 @@ function top(){
   const gear=`<button class="round press" data-layer="settings" aria-label="${esc(T('settings'))}">${ic('gear-six')}</button>`;
   if(st.screen==='home'){
     const h=new Date().getHours(),hi=h<12?T('hello_m'):h<18?T('hello_a'):T('hello_e');
-    const who=(D.meta&&D.meta.owner)||'';const ini=(D.meta&&D.meta.initials)||'';
+    const who=(D.meta&&((st.lang==='ar'&&D.meta.greetName_ar)||D.meta.greetName||D.meta.owner))||'';const ini=(D.meta&&D.meta.initials)||'';
     const live=D.tracks.filter(t=>t.kind==='main'&&(t.stage||0)>=1).length;
     const sub=offline?`<span class="offl">${ic('wifi-slash','s')}${esc(T('offline'))}</span>`:`${new Date().toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})} · ${live} ${esc(T('live_n'))}`;
     $('top').innerHTML=`${ini?`<span class="me">${esc(ini)}</span>`:''}<div class="t2"><h1>${esc(hi)}${who?', '+esc(who):''}</h1><div class="sub">${sub}</div></div>${gear}`;
@@ -501,12 +542,23 @@ function home(){
   const dec=pend.length?`<button class="g pad press" style="display:flex;gap:12px;align-items:center;width:100%;margin-top:12px" data-go="decide"><span class="ico">${ic('scales')}</span><span class="tx" style="flex:1;min-width:0;display:block"><span class="t" style="font-weight:600;display:block">${pend.length} ${esc(T('dec_wait'))}</span><span class="s clamp1">${esc(pend[0].text)}</span></span><span class="btn b-pri" style="min-height:36px;padding:0 14px">${esc(T('decide_now'))}</span></button>`:'';
   const R=D.referees||[];const rdue=R.filter(r=>r.remindOn&&r.status!=='sent'&&days(r.remindOn)<=0).length;
   const refc=`<button class="g pad press" style="display:flex;gap:12px;align-items:center;width:100%;margin-top:12px" data-go="refs"><span class="ico">${ic('envelope-simple')}</span><span class="tx" style="flex:1;min-width:0;display:block"><span class="t" style="font-weight:600;display:block">${esc(T('refs'))}${R.length?' · '+R.length:''}</span><span class="s clamp1">${rdue?rdue+' '+esc(T('remind')):R.length?R.map(r=>r.name).join(', '):esc(T('refs_need'))+': '+D.tracks.filter(k=>k.letters&&!/^none/i.test(k.letters)&&k.letters!=='—').map(k=>k.short).join(', ')}</span></span>${ic('caret-right','chev flip')}</button>`;
-  return `${hero}${stats}${dec}${refc}
+  return `${hero}${whatsNew()}${stats}${dec}${refc}
   <div class="sec"><h2>${ic('briefcase')}${esc(T('your_apps'))}</h2><button class="link" data-go="apps">${esc(T('see_all'))}${ic('caret-right','s flip')}</button></div>${scroller}
   <div class="sec"><h2>${ic('users-three')}${esc(T('ai_team'))}</h2><button class="link" data-go="team">${esc(T('see_all'))}${ic('caret-right','s flip')}</button></div>${ai}
   ${nw}
-  <div class="sec"><h2>${ic('calendar-check')}${esc(T('coming'))}</h2><button class="link" data-go="cal">${esc(T('cal'))}${ic('caret-right','s flip')}</button></div><div class="g list">${cu||`<p class="empty">${esc(T('none'))}</p>`}</div>
+  <div class="sec"><h2>${ic('calendar-check')}${esc(T('coming'))}</h2><button class="link" data-go="cal">${esc(T('cal'))}${ic('caret-right','s flip')}</button></div><div class="g list tl">${cu||`<p class="empty">${esc(T('none'))}</p>`}</div>
   ${foot()}`;
+}
+function logItems(){
+  const out=[];(D.log||[]).forEach(d=>(d.items||[]).forEach(e=>out.push({k:d.date+'|'+e.time+'|'+e.who+'|'+String(e.what||'').slice(0,48),date:d.date,time:String(e.time||''),who:e.who,what:e.what})));
+  return out.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,60);
+}
+function whatsNew(){
+  const items=logItems();if(!items.length)return '';
+  let seen=LS.get('pj-seen-log',null);
+  if(!Array.isArray(seen)){seen=items.slice(3).map(x=>x.k);LS.set('pj-seen-log',seen)}
+  const nw=items.filter(x=>seen.indexOf(x.k)<0).slice(0,5);if(!nw.length)return '';
+  return `<div class="sec"><h2>${ic('bell')}${esc(T('whatsnew'))}</h2><button class="link" data-seenlog="1">${esc(T('gotit'))}</button></div><div class="g list feedn">${nw.map(e=>`<div class="row w-${/claude/i.test(e.who||'')?'c':/ahmed/i.test(e.who||'')?'a':'o'}" style="align-items:flex-start"><span class="date"><b class="num" style="font-size:13px">${esc(e.time.slice(0,5))}</b><small>${esc(fmt(e.date,{day:'numeric',month:'short'}))}</small></span><span class="tx"><span class="s" style="font-weight:600;color:var(--ink)">${esc(e.who)}</span><br><span class="t clamp2" style="font-weight:400">${esc(e.what)}</span></span></div>`).join('')}</div>`;
 }
 function lastOf(who){
   const lv=(D.live||[]).filter(x=>x.who===who&&x.kind==='sync')[0];
@@ -674,9 +726,11 @@ function layer(){
   let h='';
   if(st.layer==='update'){
     const c=lastOf('Claude'),g=lastOf('ChatGPT');
+    const rq=LS.get('pj-req',null),rqt=rq&&rq.at?new Date(rq.at).toLocaleTimeString(st.lang==='ar'?'ar-DZ':'en-GB',{hour:'2-digit',minute:'2-digit'}):'';
+    const rqLine=rq?(rq.ok===false?`<p class="note" style="color:var(--bad)">${esc(T('req_none'))}</p>`:`<p class="s" style="font-weight:600">${ic('check-circle')} ${esc(T('req_ok'))} · ${esc(T('req_s'))} <bdi>${esc(rqt)}</bdi></p>`):'';
     h=`<h2>${esc(T('upd_t'))}</h2><p class="lead">${esc(T('upd_s'))}</p>
-    <div class="g upd"><div class="h"><span class="ico" style="color:var(--brown)">${ic('sparkle')}</span><span style="flex:1"><b>Claude</b><br><span class="faint" style="font-size:12.5px">${esc(T('role_c'))}</span></span></div><p class="s">${esc(T('last'))}: ${esc(ago(c.ms))}${c.label?' · <bdi class="nw">'+esc(c.label)+'</bdi>':''}</p><button class="btn b-claude w press" data-ask="claude">${ic('arrows-clockwise')}${esc(T('ask_c'))}</button><details class="msg"><summary>${esc(T('msg_prev'))}</summary><pre>${esc(msgFor('claude'))}</pre></details></div>
-    <div class="g upd"><div class="h"><span class="ico">${ic('robot')}</span><span style="flex:1"><b>ChatGPT</b><br><span class="faint" style="font-size:12.5px">${esc(T('role_o'))}</span></span></div><p class="s">${esc(T('last'))}: ${esc(ago(g.ms))}${g.label?' · <bdi class="nw">'+esc(g.label)+'</bdi>':''}</p><button class="btn b-gpt w press" data-ask="gpt">${ic('arrows-clockwise')}${esc(T('ask_o'))}</button><details class="msg"><summary>${esc(T('msg_prev'))}</summary><pre>${esc(msgFor('gpt'))}</pre></details></div>
+    <div class="g upd"><div class="h"><span class="ico" style="color:var(--brown)">${ic('sparkle')}</span><span style="flex:1"><b>Claude</b><br><span class="faint" style="font-size:12.5px">${esc(T('role_c'))}</span></span></div>${rqLine}<p class="s">${esc(T('last'))}: ${esc(ago(c.ms))}${c.label?' · <bdi class="nw">'+esc(c.label)+'</bdi>':''}</p><button class="btn b-claude w press" data-ask="claude">${ic('arrows-clockwise')}${esc(T('ask_c'))}</button></div>
+    <div class="g upd"><div class="h"><span class="ico">${ic('robot')}</span><span style="flex:1"><b>ChatGPT</b><br><span class="faint" style="font-size:12.5px">${esc(T('role_o'))}</span></span></div><p class="s">${esc(T('gpt_hint'))}</p><p class="s">${esc(T('last'))}: ${esc(ago(g.ms))}${g.label?' · <bdi class="nw">'+esc(g.label)+'</bdi>':''}</p><button class="btn b-gpt w press" data-ask="gpt">${ic('arrow-square-out')}${esc(T('ask_o'))}</button></div>
     ${SRC==='remote'?`<button class="btn b-gl w press" style="margin-top:14px" data-refresh="1">${ic('cloud-arrow-down')}${esc(T('refresh'))} · ${esc(ago(fresh))}</button>`:''}`;
   }else if(st.layer==='settings'){
     h=`<h2>${esc(T('settings'))}</h2>
@@ -711,6 +765,7 @@ function render(){
     else if(!loaded)html=`<p class="empty">…</p>`;
     else html=st.screen==='home'?home():st.screen==='apps'?appsScreen():st.screen==='detail'?detailScreen():st.screen==='cal'?calScreen():st.screen==='decide'?decideScreen():st.screen==='refs'?refsScreen():teamScreen();
     $('main').innerHTML=html;layer();
+    if(loaded&&st.screen!==lastScr){lastScr=st.screen;const m=$('main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter')}
   }catch(err){rescue(err)}
 }
 function rescue(err){
@@ -776,6 +831,15 @@ async function flush(){
   const keep=[];for(const a of q){try{await call({a:'act',type:a.type,target:a.target,value:a.value,at:a.at})}catch(e){keep.push(a)}}
   LS.set('pj-queue',keep);
 }
+async function requestUpdate(force){
+  const prev=LS.get('pj-req',null),now=Date.now();
+  if(!force&&prev&&prev.ok&&now-(Date.parse(prev.at)||0)<120000)return;
+  const a={type:'decision',target:'req-update',value:{choice:'Update now'},at:nowIso()};
+  if(SRC!=='remote'||!conn.api){LS.set('pj-req',{at:a.at,ok:false});if(st.layer==='update')layer();return}
+  LS.set('pj-req',{at:a.at,ok:true});if(st.layer==='update')layer();
+  try{await call({a:'act',type:a.type,target:a.target,value:a.value,at:a.at});toast(T('req_ok'))}
+  catch(e){const q=LS.get('pj-queue',[]);q.push(a);LS.set('pj-queue',q);toast(T('saved_q'))}
+}
 async function act(type,target,value){
   const a={type,target,value,at:nowIso()};
   if(SRC==='db'){
@@ -794,17 +858,18 @@ document.addEventListener('click',async e=>{
   if((el=q('[data-close]'))){st.layer=null;layer();return}
   if((el=q('[data-go]'))){go(el.dataset.go);return}
   if((el=q('[data-open]'))){go('detail',el.dataset.open);return}
-  if((el=q('[data-layer]'))){st.layer=el.dataset.layer;layer();return}
+  if((el=q('[data-layer]'))){st.layer=el.dataset.layer;layer();if(st.layer==='update')requestUpdate();return}
+  if((el=q('[data-seenlog]'))){LS.set('pj-seen-log',logItems().map(x=>x.k));render();return}
   if((el=q('[data-setmode]'))){st.mode=el.dataset.setmode;applyPrefs();render();return}
   if((el=q('[data-setlang]'))){st.lang=el.dataset.setlang;applyPrefs();render();return}
   if((el=q('[data-filter]'))){st.filter=el.dataset.filter;render();return}
   if((el=q('[data-lfilter]'))){st.lfilter=el.dataset.lfilter;render();return}
   if((el=q('[data-tip]'))){st.tip=el.dataset.tip;const t=document.querySelector('.tip');if(t)t.textContent=st.tip;return}
   if((el=q('[data-copy]'))){toast((await copyText(el.dataset.copy))?T('copied'):el.dataset.copy);return}
-  if((el=q('[data-ask]'))){const w=el.dataset.ask,m=msgFor(w),ok=await copyText(m);
-    const custom=w==='claude'?conn.claudeUrl:conn.gptUrl;
-    const url=/^https:\/\//.test(custom||'')?custom:(w==='claude'?'https://claude.ai/new?q=':'https://chatgpt.com/?q=')+encodeURIComponent(m);
-    toast(ok?T('copied'):'');openUrl(url);return}
+  if((el=q('[data-ask]'))){const w=el.dataset.ask;
+    if(w==='claude'){await requestUpdate(true);return}
+    const ok=await copyText('update');const custom=conn.gptUrl;
+    toast(ok?T('copied')+': update':'');openUrl(/^https:\/\//.test(custom||'')?custom:'https://chatgpt.com/?q=update');return}
   if((el=q('[data-refresh]'))){await pull(true);layer();return}
   if((el=q('[data-decide]'))){try{await act('decision',el.dataset.decide,{choice:el.dataset.choice})}catch(err){toast(T('savefail'))}return}
   if((el=q('[data-savechats]'))||(el=q('[data-connect]'))){
