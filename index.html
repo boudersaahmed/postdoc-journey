@@ -32,7 +32,7 @@
 --orb1:rgba(110,156,230,.55);--orb2:rgba(226,168,118,.50);--orb3:rgba(120,170,220,.28);
 --hero:linear-gradient(140deg,#21457f 0%,#2b4f88 45%,#8b5a35 100%);--fab:linear-gradient(140deg,#21457f,#8b5a35)}
 :root[data-mode=amoled]{--bg:#000;--glass:rgba(255,255,255,.04);--glass2:rgba(255,255,255,.075);--line:rgba(255,255,255,.09);--sep:rgba(255,255,255,.07);--shadow:none;
---bar:rgba(0,0,0,.80);--sheet:rgba(6,8,14,.97);--orb1:rgba(46,98,190,.26);--orb2:rgba(170,104,56,.22);--orb3:rgba(70,66,150,.12)}
+--bar:rgba(0,0,0,.80);--sheet:rgba(6,8,14,.97);--orb1:rgba(46,98,190,.26);--orb2:rgba(170,104,56,.22);--orb3:rgba(47,79,156,.08)}
 *{box-sizing:border-box;min-width:0}
 html,body{max-width:100%;overflow-x:clip}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
@@ -128,6 +128,7 @@ main{width:100%;max-width:760px;margin:0 auto;padding:14px 16px calc(118px + env
 .p-bad{background:rgba(255,147,134,.16);color:var(--bad)}
 :root[data-mode=light] .p-ok{background:rgba(19,112,95,.12)}:root[data-mode=light] .p-wait{background:rgba(154,86,0,.10)}:root[data-mode=light] .p-new{background:rgba(31,64,120,.10)}:root[data-mode=light] .p-bad{background:rgba(179,38,30,.10)}
 /* ai cards */
+.todo{margin-bottom:14px}.todo .nowx{margin-top:0}.ai1 .h{display:flex;gap:10px;align-items:center;font-size:16px;margin-bottom:6px}.ai1 .btn{margin-top:12px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ai{padding:14px;display:flex;flex-direction:column;gap:8px}
 .ai .h{display:flex;align-items:center;gap:8px;font-weight:600}
@@ -183,7 +184,7 @@ main{width:100%;max-width:760px;margin:0 auto;padding:14px 16px calc(118px + env
 .hchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .hchip{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);font-size:12.5px;font-weight:500;white-space:nowrap}
 .hchip .i{width:16px;height:16px;--duo:#f0b98a}
-.docs{margin-top:18px;padding:0}.docs>summary{display:flex;align-items:center;gap:10px;min-height:60px;padding:0 16px;cursor:pointer;list-style:none;font-size:17px}.docs>summary::-webkit-details-marker{display:none}.docs>summary b{flex:1;font-weight:600}.docs[open]>summary .pbc{transform:rotate(90deg)}
+
 .dbody{padding:0 16px 10px}.drow{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line,rgba(127,127,127,.18))}.dic{width:26px;display:grid;place-items:center;flex:none}.dopen{flex:1;display:flex;align-items:center;gap:10px;min-height:54px;color:inherit;text-decoration:none}.dopen .t{flex:1;font-size:15px}.dstep{border:0!important;padding:14px 0!important;flex:none}.dnote{display:block;font-size:12.5px;padding-bottom:10px}
 .pfit{align-items:flex-start}
 .tube{display:block;height:14px;border-radius:99px;margin-top:10px;overflow:hidden;background:rgba(127,127,127,.20);box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
@@ -227,12 +228,13 @@ button.proj{display:block;width:100%;text-align:start}
 .nowd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:8px;border-radius:15px;border:1.5px solid rgba(255,255,255,.6);color:#fff;font-size:14.5px;font-weight:600}
 .stepb{margin:-4px 0 12px 36px}html[dir=rtl] .stepb{margin:-4px 36px 12px 0}.stepb .btn{white-space:normal;text-decoration:none}.nowb{text-decoration:none}
 .nowc{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:12px;opacity:.95}
-.fold{margin-top:12px;padding:0}.fold>summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary .i{--duo:var(--gold);color:var(--navy);flex:none}.ftx{flex:1;min-width:0}.fold>summary .ftx>b{display:block;font-size:17px;font-weight:600;line-height:1.3}.fold[open]>summary .pbc,.pb[open]>summary .pbc{transform:rotate(90deg)}
+.fold,.flat{--ln:linear-gradient(90deg,transparent,var(--gold) 10%,var(--gold) 90%,transparent);position:relative;display:block;width:100%;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}.fold::before,.flat::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--ln);opacity:.8}.fold::after,.flat::after{display:none}
+.fold>summary,.flat>button{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:13px 6px;cursor:pointer;list-style:none;text-align:start}.fold>summary::-webkit-details-marker{display:none}.fold>summary .i,.flat .i{--duo:var(--gold);color:var(--navy);flex:none}.ftx{flex:1;min-width:0}.fold>summary .ftx>b,.flat .ftx>b{display:block;font-size:17px;font-weight:600;line-height:1.3}.fold[open]>summary .pbc,.pb[open]>summary .pbc{transform:rotate(90deg)}
 .fsub{display:block;font-size:13.5px;color:var(--ink2);line-height:1.4}.fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:14px;font-weight:600}.fbar .tube{flex:1 1 90px;max-width:170px;margin:0}
-.fold>.dbody{padding:0 16px 14px}.fold>.dbody>.g{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding-left:0;padding-right:0;margin:0}.fold>.dbody>.g::before,.fold>.dbody>.g::after{display:none}
+.fold>.dbody{padding:2px 0 20px}.fold>.dbody>.g:first-child{margin-top:0}.fold>.dbody>.link{padding:0 6px;margin-top:8px;min-height:44px}.fold .infold{margin:0}.btn+.fold,.embtns+.fold,.g+.fold,.stats+.fold,.hero+.fold,.nowx+.fold,.nextc+.fold,.stats+.flat{margin-top:22px}.pb{margin-top:24px}
 .pb>summary{cursor:pointer;list-style:none}.pb>summary::-webkit-details-marker{display:none}.pb .fsub{color:#0b2747}.pb .tube{background:rgba(255,255,255,.65)}.pb:not([open])>summary{margin:0}
 .find{padding:14px 0;border-bottom:1px solid var(--sep);font-size:14.5px}.find:last-child{border:0}.fh{display:flex;gap:10px;align-items:flex-start}.fh b{flex:1;font-weight:600}.fb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.pb{margin-top:36px;padding:20px 16px 16px;border-radius:26px;color:#0b2747;background:linear-gradient(155deg,#a9defc 0%,#7ccbf8 55%,#56b8f2 100%);border:2px solid #1c8fd6;box-shadow:var(--shadow)}
+.pb{margin-top:24px;padding:20px 16px 16px;border-radius:26px;color:#0b2747;background:linear-gradient(155deg,#a9defc 0%,#7ccbf8 55%,#56b8f2 100%);border:2px solid #1c8fd6;box-shadow:var(--shadow)}
 .pbh{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.pbh h2{font-size:24px;font-weight:700;line-height:1.1}.pbh p{font-size:13.5px;opacity:.9;margin-top:4px}
 .pb details{border-top:1px solid rgba(11,39,71,.22);padding:6px 0}.pb summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none}.pb summary::-webkit-details-marker{display:none}
 .pbw{flex:1;font-size:16px;font-weight:600}.pbs{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.6);white-space:nowrap}.pbc{transition:transform .18s}.pb details[open] .pbc{transform:rotate(90deg)}
@@ -352,14 +354,15 @@ details.msg pre{white-space:pre-wrap;font:12px/1.5 Lexend,system-ui,sans-serif;c
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ===== Academic dossier (v1.3): university navy, ivory, gold, serif headings ===== */
-:root{color-scheme:dark;--bg:#0B1730;--ink:#F3EEE3;--ink2:#A9B2C6;--ink3:#8590a6;--navy:#9DB4E8;--brown:#D9B87C;--gold:#C9A66B;--goldt:#D9B87C;
+:root{color-scheme:dark;--bg:#0B1730;--ink:#F3EEE3;--ink2:#A9B2C6;--ink3:#929cb1;--navy:#9DB4E8;--brown:#D9B87C;--gold:#C9A66B;--goldt:#D9B87C;
 --glass:rgba(255,255,255,.05);--glass2:rgba(255,255,255,.085);--line:rgba(255,255,255,.13);--sep:rgba(255,255,255,.08);--hi:inset 0 1px 0 rgba(255,255,255,.08);--shadow:0 12px 30px rgba(0,0,0,.30);
 --bar:rgba(11,23,48,.72);--sheet:rgba(13,26,52,.96);--field:rgba(255,255,255,.06);--orb1:rgba(47,79,156,.45);--orb2:rgba(201,166,107,.16);--orb3:rgba(47,79,156,.20);
 --crest:#002147;--fab:linear-gradient(160deg,#0d2a5c,#002147);--serif:"Source Serif 4","Noto Naskh Arabic",Georgia,serif}
-:root[data-mode=light]{color-scheme:light;--bg:#F5F1E8;--ink:#14213D;--ink2:#5B6478;--ink3:#7a8294;--navy:#1F3B73;--brown:#8A6A34;--gold:#B08D57;--goldt:#8A6A34;
+:root[data-mode=light]{color-scheme:light;--bg:#F5F1E8;--ink:#14213D;--ink2:#525b6e;--ink3:#626a7c;--navy:#1F3B73;--brown:#8A6A34;--gold:#B08D57;--goldt:#8A6A34;
 --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.80);--line:rgba(255,255,255,.95);--sep:rgba(20,33,61,.09);--hi:inset 0 1px 0 #fff;--shadow:0 10px 26px rgba(20,33,61,.08);
 --bar:rgba(245,241,232,.82);--sheet:rgba(250,247,240,.97);--field:rgba(20,33,61,.05);--orb1:rgba(59,91,169,.20);--orb2:rgba(176,141,87,.18);--orb3:rgba(59,91,169,.10);--crest:#002147;--fab:linear-gradient(160deg,#123a7a,#002147)}
-:root[data-mode=amoled]{--bg:#000;--glass:rgba(255,255,255,.04);--glass2:rgba(255,255,255,.07);--line:rgba(255,255,255,.10);--sep:rgba(255,255,255,.07);--shadow:none;--bar:rgba(0,0,0,.82);--sheet:rgba(6,10,20,.97);--orb1:rgba(47,79,156,.22);--orb2:rgba(201,166,107,.08);--orb3:rgba(47,79,156,.08)}
+:root[data-mode=amoled]{--bg:#000;--ink2:#B4BCCD;--ink3:#98A2B6;--glass:#16181d;--glass2:#1d2027;--line:rgba(255,255,255,.24);--sep:rgba(255,255,255,.15);--field:rgba(255,255,255,.10);--shadow:none;--bar:rgba(16,18,22,.94);--sheet:#121419;--orb1:transparent;--orb2:transparent;--orb3:transparent}
+:root[data-mode=amoled] .appc{margin-bottom:20px}:root[data-mode=amoled] .tube{background:rgba(255,255,255,.20)}
 body{font-family:Inter,system-ui,sans-serif}
 html[dir=rtl] body{font-family:"Readex Pro",Inter,system-ui,sans-serif}
 .top h1,.sec h2,.hero .name,.hero .days b,.mini .c,.stat b,.sheet h2,.ai .h,.date b{font-family:var(--serif);letter-spacing:0}
@@ -424,7 +427,7 @@ discovery:'Found',agreement:'Agreed',disagreement:'Settled',recommendation:'Advi
 done:'Done',verified:'Verified',resolved:'Resolved',proposed:'Proposed',pending:'Pending',
 logbook:'Logbook',synch:'Sync history',live_feed:'Live from your Drive',live_sub:'The newest files both assistants saved in the sync log.',
 role_c:'Coordinates and reviews',role_o:'Drafts and researches',ask_c:'Update now',ask_o:'Open ChatGPT',
-upd_t:'Update',upd_s:'Claude refreshes the app in the background, usually within the hour, and sends a notification to your phone.',req_ok:'Update requested',req_s:'requested at',req_none:'Connect the live link in Settings so Update can run in the background.',gpt_hint:'ChatGPT works when you open it. Just send: update',whatsnew:'New updates',gotit:'Got it',
+upd_t:'Update',upd_ok:'OK',f_opps:'opportunities',f_steps:'steps',f_next:'Next',req_ok:'Your request is saved',req_live:'Claude has started in the background, and ChatGPT has been asked too. The app shows the result by itself. You can close it.',req_daily:'It will be done at the next daily check, at 19:45. You can close the app.',req_done:'Everything is up to date since your last request.',req_s:'requested at',req_none:'Connect the live link in Settings so Update can run in the background.',gpt_hint:'ChatGPT works when you open it. Just send: update',whatsnew:'New updates',gotit:'Got it',
 msg_prev:'See the message',refresh:'Refresh this app',refreshed:'Updated',ago_now:'just now',ago_m:'min ago',ago_h:'h ago',never:'not yet',
 settings:'Settings',mode:'Mode',m_system:'Phone',m_light:'Light',m_dark:'Dark',m_amoled:'AMOLED',language:'Language',
 chats:'Your chats',chats_sub:'Optional: paste your ChatGPT chat link so Open ChatGPT goes straight to it.',c_link:'Claude chat link',o_link:'ChatGPT chat link',
@@ -455,7 +458,7 @@ discovery:'اكتشافات',agreement:'اتفاق',disagreement:'خلاف مح�
 done:'منجز',verified:'مُتحقَّق منه',resolved:'محسوم',proposed:'مقترح',pending:'قيد الانتظار',
 logbook:'السجل',synch:'سجل المزامنة',live_feed:'مباشرة من Drive',live_sub:'أحدث الملفات التي حفظها المساعدان في سجل المزامنة.',
 role_c:'ينسّق ويراجع',role_o:'يكتب المسودات ويبحث',ask_c:'حدّث الآن',ask_o:'افتح ChatGPT',
-upd_t:'تحديث',upd_s:'يحدّث Claude التطبيق في الخلفية، عادةً خلال ساعة، ويرسل إشعارًا إلى هاتفك.',req_ok:'تم طلب التحديث',req_s:'طُلب في',req_none:'اربط الرابط المباشر في الإعدادات ليعمل التحديث في الخلفية.',gpt_hint:'يعمل ChatGPT عندما تفتحه. أرسل فقط: update',whatsnew:'تحديثات جديدة',gotit:'حسنًا',
+upd_t:'تحديث',upd_ok:'حسنًا',f_opps:'فرص',f_steps:'خطوات',f_next:'التالي',req_ok:'تم حفظ طلبك',req_live:'بدأ Claude العمل في الخلفية، وطُلب ذلك من ChatGPT أيضًا. ستظهر النتيجة في التطبيق وحدها. يمكنك إغلاقه.',req_daily:'سيتم التحديث في المراجعة اليومية القادمة، الساعة 19:45. يمكنك إغلاق التطبيق.',req_done:'كل شيء محدّث منذ آخر طلب لك.',req_s:'طُلب في',req_none:'اربط الرابط المباشر في الإعدادات ليعمل التحديث في الخلفية.',gpt_hint:'يعمل ChatGPT عندما تفتحه. أرسل فقط: update',whatsnew:'تحديثات جديدة',gotit:'حسنًا',
 msg_prev:'عرض الرسالة',refresh:'تحديث التطبيق',refreshed:'آخر تحديث',ago_now:'الآن',ago_m:'د',ago_h:'س',never:'لم يحدث بعد',
 settings:'الإعدادات',mode:'الوضع',m_system:'الهاتف',m_light:'فاتح',m_dark:'داكن',m_amoled:'أسود كامل',language:'اللغة',
 chats:'محادثاتك',chats_sub:'اختياري: الصق رابط محادثة ChatGPT ليفتحها زر «افتح ChatGPT» مباشرة.',c_link:'رابط محادثة Claude',o_link:'رابط محادثة ChatGPT',
@@ -519,6 +522,9 @@ function flag(c,w){
   ca:'<rect width="36" height="24" fill="#fff"/><rect width="9" height="24" fill="#d80621"/><rect x="27" width="9" height="24" fill="#d80621"/><path d="M18 6l1.5 3 2.5-1-1 4 2-1-1 3h-3v3h-2v-3h-3l-1-3 2 1-1-4 2.5 1z" fill="#d80621"/>',
   us:'<rect width="36" height="24" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>`<rect y="${(i*24/13).toFixed(2)}" width="36" height="${(24/13).toFixed(2)}" fill="#b22234"/>`).join('')+'<rect width="15" height="13" fill="#3c3b6e"/>',
   gb:'<rect width="36" height="24" fill="#012169"/><path d="M0 0l36 24M36 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l36 24M36 0L0 24" stroke="#c8102e" stroke-width="2"/><rect x="15" width="6" height="24" fill="#fff"/><rect y="9" width="36" height="6" fill="#fff"/><rect x="16.5" width="3" height="24" fill="#c8102e"/><rect y="10.5" width="36" height="3" fill="#c8102e"/>',
+  ma:'<rect width="36" height="24" fill="#c1272d"/><path d="M18 5.5l3.8 11.7-10-7.2h12.4l-10 7.2z" fill="none" stroke="#006233" stroke-width="1.4"/>',
+  pl:'<rect width="36" height="12" fill="#fff"/><rect y="12" width="36" height="12" fill="#dc143c"/>',
+  dz:'<rect width="18" height="24" fill="#006233"/><rect x="18" width="18" height="24" fill="#fff"/><path d="M22 7.2a6 6 0 1 0 0 9.6a4.8 4.8 0 1 1 0-9.6z" fill="#d21034"/>',
   sa:'<rect width="36" height="24" fill="#006c35"/><rect x="9" y="13" width="18" height="1.5" fill="#fff"/>',
   ae:'<rect width="36" height="8" fill="#00732f"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8"/><rect width="10" height="24" fill="#ff0000"/>',
   qa:'<rect width="36" height="24" fill="#8a1538"/><rect width="11" height="24" fill="#fff"/>',
@@ -582,21 +588,25 @@ function home(){
   const stat=(n,l,i,go)=>`<button class="g stat press" ${go?`data-go="${go}"`:''}>${ic(i)}<b class="num">${n}</b><span>${esc(T(l))}</span></button>`;
   const stats=`<div class="stats">${stat(sent,'st_sent','paper-plane-tilt','apps')}${stat(rep,'st_rep','chat-circle-dots','apps')}${stat(live.length,'st_live','rocket-launch','apps')}${stat(pend.length,'st_dec','scales','decide')}</div>`;
   const order=D.tracks.slice().sort((a,b)=>{const r=x=>x.kind==='main'&&(x.stage||0)>=1?0:x.kind==='main'?1:x.kind==='side'?2:3;return r(a)-r(b)||byDue(a,b)});
-  const scroller=`<div class="hs">${order.map(k=>`<button class="g mini press" data-open="${esc(k.id)}"><div class="r"><span style="display:flex;align-items:center;gap:8px">${flag(k.flag,26)}<span class="faint" style="font-size:12px">${esc(k.country||'')}</span></span>${ring(k)}</div><div class="c clamp1">${esc(placeOf(k))}</div><div class="p clamp2">${esc(k.name)}</div>${(k.docs||[]).length?`<div class="faint" style="font-size:11.5px">${k.docs.filter(x=>x.done).length}/${k.docs.length} ${esc(T('ready_docs'))}</div><div class="meter"><i style="width:${Math.round(100*k.docs.filter(x=>x.done).length/k.docs.length)}%"></i></div>`:''}<div style="margin-top:auto;padding-top:6px">${statusPill(k)}</div></button>`).join('')}</div>`;
+  const scroller=`<div class="hs">${order.map(k=>`<button class="g mini press" data-open="${esc(k.id)}"><div class="r"><span style="display:flex;align-items:center;gap:8px">${flag(k.flag,26)}<span class="faint" style="font-size:12px">${esc(k.country||'')}</span></span>${ring(k)}</div><div class="c clamp1">${esc(placeOf(k))}</div><div class="p clamp2">${esc(k.name)}</div>${stepsPct(k)}<div style="margin-top:auto;padding-top:6px">${statusPill(k)}</div></button>`).join('')}</div>`;
   const ai=aiDuo();
   const fresh7=D.tracks.filter(k=>k.kind==='main'&&(k.stage||0)===0&&days(k.found)!=null&&days(k.found)>=-7);
-  const nw=fresh7.length?`<div class="sec"><h2>${ic('sparkle')}${esc(T('new_week'))}</h2></div><div class="g list">${fresh7.map(k=>`<button class="row press" data-open="${esc(k.id)}">${flag(k.flag,34)}<span class="tx"><span class="t">${esc(k.name)}</span><br><span class="s">${esc(k.payShort||'')}${k.chanceShort?' · '+esc(k.chanceShort):''}</span></span>${ic('caret-right','chev flip')}</button>`).join('')}</div>`:'';
+  const nw=fresh7.length?`<div class="sec" data-f="newweek" data-sub="${esc(fresh7.length+' '+T('f_opps'))}"><h2>${ic('sparkle')}${esc(T('new_week'))}</h2></div><div class="g list">${fresh7.map(k=>`<button class="row press" data-open="${esc(k.id)}">${flag(k.flag,34)}<span class="tx"><span class="t">${esc(k.name)}</span><br><span class="s">${esc(k.payShort||'')}${k.chanceShort?' · '+esc(k.chanceShort):''}</span></span>${ic('caret-right','chev flip')}</button>`).join('')}</div>`:'';
   const items=[...open.map(s=>({date:s.due,title:s.title,track:s.track,who:s.owner,sid:s.id})),...dated().filter(e=>days(e.date)>=-7)].sort((a,b)=>a.date.localeCompare(b.date));
   const cu=items.slice(0,5).map(s=>{const k=D.tracks.find(t=>t.id===s.track),d=days(s.date);
     return `<button class="row press" ${s.kind==='ref'?'data-go="refs"':s.sid?`data-goto="${esc(s.sid)}"`:`data-open="${esc(s.track)}"`}><span class="date ${d<=2?'urg':''}"><b class="num">${esc(fmt(s.date,{day:'numeric'}))}</b><small>${esc(fmt(s.date,{month:'short'}))}</small></span><span class="tx"><span class="t">${esc(s.title)}</span><br><span class="s">${k?esc(k.short):''}${s.who?' · '+esc(s.who):''}</span></span>${ic('caret-right','chev flip')}</button>`}).join('');
   const dec=pend.length?`<button class="g pad press" style="display:flex;gap:12px;align-items:center;width:100%;margin-top:12px" data-go="decide"><span class="ico">${ic('scales')}</span><span class="tx" style="flex:1;min-width:0;display:block"><span class="t" style="font-weight:600;display:block">${pend.length} ${esc(T('dec_wait'))}</span><span class="s clamp1">${esc(pend[0].text)}</span></span><span class="btn b-pri" style="min-height:36px;padding:0 14px">${esc(T('decide_now'))}</span></button>`:'';
   const R=D.referees||[];const rdue=R.filter(r=>r.remindOn&&r.status!=='sent'&&days(r.remindOn)<=0).length;
-  const refc=`<button class="g pad press" style="display:flex;gap:12px;align-items:center;width:100%;margin-top:12px" data-go="refs"><span class="ico">${ic('envelope-simple')}</span><span class="tx" style="flex:1;min-width:0;display:block"><span class="t" style="font-weight:600;display:block">${esc(T('refs'))}${R.length?' · '+R.length:''}</span><span class="s clamp1">${rdue?rdue+' '+esc(T('remind')):R.length?R.map(r=>r.name).join(', '):esc(T('refs_need'))+': '+D.tracks.filter(k=>k.letters&&!/^none/i.test(k.letters)&&k.letters!=='—').map(k=>k.short).join(', ')}</span></span>${ic('caret-right','chev flip')}</button>`;
-  return `${hero}${whatsNew()}${stats}${dec}${refc}<div style="margin-top:12px">${sitesBtn()}</div>
-  <div class="sec"><h2>${ic('briefcase')}${esc(T('your_apps'))}</h2><button class="link" data-go="apps">${esc(T('see_all'))}${ic('caret-right','s flip')}</button></div>${scroller}
-  <div class="sec"><h2>${ic('users-three')}${esc(T('ai_team'))}</h2><button class="link" data-go="team">${esc(T('see_all'))}${ic('caret-right','s flip')}</button></div>${ai}
+  const refc=`<div class="flat"><button class="press" data-go="refs">${ic('envelope-simple')}<span class="ftx"><b>${esc(T('refs'))}${R.length?' · '+R.length:''}</b><span class="fsub clamp1">${rdue?rdue+' '+esc(T('remind')):R.length?R.map(r=>r.name).join(', '):esc(T('refs_need'))+': '+D.tracks.filter(k=>k.letters&&!/^none/i.test(k.letters)&&k.letters!=='—').map(k=>k.short).join(', ')}</span></span>${ic('caret-right','s flip')}</button></div>`;
+  const nx1=items.find(x=>days(x.date)>=0);
+  const td=open.find(s=>mineStep(s)&&days(s.due)<=0&&D.tracks.some(t=>t.id===s.track));
+  return `${td?`<div class="todo">${nowCard(D.tracks.find(t=>t.id===td.track))}</div>`:''}${hero}${stats}${dec}
+  <div class="sec" data-f="apps" data-sub="${esc(D.tracks.length+' '+T('f_opps'))}"><h2>${ic('briefcase')}${esc(T('your_apps'))}</h2><button class="link" data-go="apps">${esc(T('see_all'))}${ic('caret-right','s flip')}</button></div>${scroller}
+  <div class="sec" data-f="coming" data-sub="${nx1?esc(fmt(nx1.date,{day:'numeric',month:'short'})+' · '+nx1.title):''}"><h2>${ic('calendar-check')}${esc(T('coming'))}</h2><button class="link" data-go="cal">${esc(T('cal'))}${ic('caret-right','s flip')}</button></div><div class="g list tl">${cu||`<p class="empty">${esc(T('none'))}</p>`}</div>
+  ${whatsNew()}
   ${nw}
-  <div class="sec"><h2>${ic('calendar-check')}${esc(T('coming'))}</h2><button class="link" data-go="cal">${esc(T('cal'))}${ic('caret-right','s flip')}</button></div><div class="g list tl">${cu||`<p class="empty">${esc(T('none'))}</p>`}</div>
+  ${sitesBtn()}${refc}
+  <div class="sec" data-f="team" data-sub="${esc(T('last')+': '+ago(lastUpd()))}"><h2>${ic('users-three')}${esc(T('ai_team'))}</h2><button class="link" data-go="team">${esc(T('see_all'))}${ic('caret-right','s flip')}</button></div>${ai}
   ${foot()}`;
 }
 function logItems(){
@@ -608,7 +618,7 @@ function whatsNew(){
   let seen=LS.get('pj-seen-log',null);
   if(!Array.isArray(seen)){seen=items.slice(3).map(x=>x.k);LS.set('pj-seen-log',seen)}
   const nw=items.filter(x=>seen.indexOf(x.k)<0).slice(0,5);if(!nw.length)return '';
-  return `<div class="sec"><h2>${ic('bell')}${esc(T('whatsnew'))}</h2><button class="link" data-seenlog="1">${esc(T('gotit'))}</button></div><div class="g list feedn">${nw.map(e=>`<div class="row w-${/claude/i.test(e.who||'')?'c':/ahmed/i.test(e.who||'')?'a':'o'}" style="align-items:flex-start"><span class="date"><b class="num" style="font-size:13px">${esc(e.time.slice(0,5))}</b><small>${esc(fmt(e.date,{day:'numeric',month:'short'}))}</small></span><span class="tx"><span class="s" style="font-weight:600;color:var(--ink)">${esc(e.who)}</span><br><span class="t clamp2" style="font-weight:400">${esc(e.what)}</span></span></div>`).join('')}</div>`;
+  return `<div class="sec" data-f="news"><h2>${ic('bell')}${esc(T('whatsnew'))}</h2><span class="pill p-new"><bdi>${nw.length}</bdi></span><button class="link" data-seenlog="1">${esc(T('gotit'))}</button></div><div class="g list feedn">${nw.map(e=>`<div class="row w-${/claude/i.test(e.who||'')?'c':/ahmed/i.test(e.who||'')?'a':'o'}" style="align-items:flex-start"><span class="date"><b class="num" style="font-size:13px">${esc(e.time.slice(0,5))}</b><small>${esc(fmt(e.date,{day:'numeric',month:'short'}))}</small></span><span class="tx"><span class="s" style="font-weight:600;color:var(--ink)">${esc(e.who)}</span><br><span class="t clamp2" style="font-weight:400">${esc(e.what)}</span></span></div>`).join('')}</div>`;
 }
 function lastOf(who){
   const lv=(D.live||[]).filter(x=>x.who===who&&x.kind==='sync')[0];
@@ -617,10 +627,21 @@ function lastOf(who){
   if(lvt>=syt&&lv)return{ms:lvt,label:(lv.name.match(/SYNC_(\d+)/)||[])[1]?'SYNC-'+lv.name.match(/SYNC_(\d+)/)[1]:lv.name};
   if(sy)return{ms:syt,label:sy.n};return{ms:0,label:''};
 }
+/* One shared "last updated": the newest file either assistant saved for the app. */
+function lastUpd(){
+  const p=(D.patches||[]).map(n=>{const m=String(n).match(/^PLATFORM_PATCH_(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)/);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]):0});
+  return Math.max(0,...p.filter(t=>t<=Date.now()+300000),lastOf('Claude').ms||0,lastOf('ChatGPT').ms||0);
+}
+/* What happened to the last tap on Update. */
+function reqState(){
+  const q=LS.get('pj-req',null);if(!q||!q.at)return '';
+  if(q.ok===false)return T('req_none');
+  const at=Date.parse(q.at)||0,h=new Date(at).toLocaleTimeString(st.lang==='ar'?'ar-DZ':'en-GB',{hour:'2-digit',minute:'2-digit'});
+  if(lastUpd()>at+60000)return T('req_done');
+  return `${T('req_ok')} (${h}). ${T(q.live?'req_live':'req_daily')}`;
+}
 function aiDuo(){
-  const card=(who,cls,icon,role)=>{const l=lastOf(who),n=D.sync.filter(s=>s.who===who&&s.status==='done').length;
-    return `<div class="g ai ${cls}"><div class="h">${ic(icon)}${who}</div><div class="when">${esc(T('last'))}: ${esc(ago(l.ms))}${l.label?' · <bdi class="nw">'+esc(l.label)+'</bdi>':''}</div><div class="cnt">${esc(T(role))} · ${n} ${esc(T('entries'))}</div><button class="btn ${cls==='claude'?'b-claude':'b-gpt'} w press" data-ask="${cls}">${ic('arrows-clockwise')}${esc(T('update'))}</button></div>`};
-  return `<div class="duo">${card('Claude','claude','sparkle','role_c')}${card('ChatGPT','gpt','robot','role_o')}</div>`;
+  return `<div class="g pad ai1"><div class="h">${ic('sparkle')}<b>Claude + ChatGPT</b></div><p class="fsub">${esc(T('last'))}: ${esc(ago(lastUpd()))}</p>${reqState()?`<p class="fsub">${esc(reqState())}</p>`:''}<button class="btn b-pri w press" data-layer="update">${ic('arrows-clockwise')}${esc(T('update'))}</button></div>`;
 }
 /* ---------- applications ---------- */
 const replyPill=k=>{const o=k.outreach||{};if(k.kind!=='main')return '';
@@ -630,12 +651,10 @@ function appsScreen(){
   const list=D.tracks.filter(f[st.filter]).sort(byDue);
   return `<div class="chips" role="group">${['all','active','found','side'].map(k=>`<button class="chip" data-filter="${k}" aria-pressed="${st.filter===k}">${st.filter===k?ic('check'):''}${esc(T(k))}</button>`).join('')}</div>`
   +(D.meta&&D.meta.master?`<button class="g row press mrow" data-master="1"><span class="ico">${ic('book-open-text')}</span><span class="tx"><span class="t">${esc(T('master'))}</span><br><span class="s">${esc(T('master_s'))}</span></span>${ic('caret-right','s flip')}</button>`:'')
-  +sitesBtn()
   +(list.map(k=>{const stg=k.stage||0;
     return `<button class="g appc press" data-open="${esc(k.id)}"><div class="r1"><div><div class="cty">${flag(k.flag,26)}<span>${esc(k.country||'')}${k.tag?' · '+esc(k.tag):''}</span></div><div class="city">${esc(placeOf(k))}</div><div class="prog">${esc(k.name)}</div>${k.university?`<div class="faint" style="font-size:12.5px">${esc(k.university)}</div>`:''}</div>${ring(k)}</div>
-      <div class="bar7">${[0,1,2,3,4,5,6].map(i=>`<i class="${i<stg?'f':i===stg&&k.kind!=='frozen'?'c':''}"></i>`).join('')}</div>
-      <div class="s muted" style="font-size:13px">${esc(T('stage_'+stg))} · ${esc(k.status||'')}</div>
-      <div class="tags">${statusPill(k)}${replyPill(k)}${/^none/i.test(k.letters||'')?`<span class="pill p-ok">${ic('seal-check','s')}${esc(T('noletters'))}</span>`:''}${k.payShort?`<span class="pill p-mute">${esc(k.payShort)}</span>`:''}</div></button>`}).join('')||`<p class="empty">${esc(T('none'))}</p>`);
+      ${stepsPct(k)}${(n=>n?`<div class="s muted" style="font-size:13.5px;margin-top:8px"><b>${esc(T('f_next'))}:</b> ${esc(n.title)}${n.due?' · '+esc(fmt(n.due,{day:'numeric',month:'short'})):''}</div>`:'')(openSteps(k.id)[0])}
+      <div class="tags">${statusPill(k)}${replyPill(k)}</div></button>`}).join('')||`<p class="empty">${esc(T('none'))}</p>`)+sitesBtn();
 }
 /* ---------- detail ---------- */
 function standRows(k){
@@ -718,8 +737,7 @@ function planbScreen(){
     <section class="g pad fullp"><h2>${esc(T('pb_how'))}</h2><ol>${(x.folder&&x.feedback?['pb_1s','pb_2s','pb_3','pb_4s']:['pb_1','pb_2','pb_3','pb_4']).map(i=>`<li>${esc(T(i))}</li>`).join('')}</ol></section>
     <div class="embtns">${x.folder?lk(x.folder,'pb_folder','b-gl'):''}${lk('https://notebooklm.google.com/','pb_open','b-gl')}${fb}</div>
     <div class="sec"><h2>${ic('file-pdf')}${esc(T('pb_papers'))}</h2></div>${(x.papers||[]).some(p=>p.fit)?`<p class="note" style="margin:0 4px 10px">${esc(T('fit_how'))}</p>`:''}<div class="g list">${byFit(x.papers).map(paperRow).join('')}</div>
-    <div class="sec"><h2>${ic('chat-circle-dots')}${esc(T('pb_prompt'))}</h2></div>${(x.prompts||[{t:'',text:x.prompt||''}]).map(q=>`<section class="g pad pbq">${q.t?`<h3>${esc(q.t)}</h3>`:''}<p class="embody" dir="auto">${esc(q.text)}</p><button class="btn b-pri w press" data-copy="${esc(q.text)}">${ic('copy')}${esc(T('pb_copy'))}</button></section>`).join('')}
-    ${fb}`;
+    <div class="sec"><h2>${ic('chat-circle-dots')}${esc(T('pb_prompt'))}</h2></div>${(x.prompts||[{t:'',text:x.prompt||''}]).map(q=>`<section class="g pad pbq">${q.t?`<h3>${esc(q.t)}</h3>`:''}<p class="embody" dir="auto">${esc(q.text)}</p><button class="btn b-pri w press" data-copy="${esc(q.text)}">${ic('copy')}${esc(T('pb_copy'))}</button></section>`).join('')}`;
 }
 /* How close a paper is to the project: five questions, each 0 (no), 1 (partly) or 2 (yes), so 10 points make 100%. An estimate by Claude. */
 const fitPct=p=>Array.isArray(p.fit)&&p.fit.length===5?p.fit.reduce((a,b)=>a+(+b||0),0)*10:null;
@@ -803,19 +821,22 @@ function detailScreen(){
 /* Closed until tapped. A file may carry doc:"<document id>": that document then opens it. */
 const foldBar=(n,l)=>`<span class="fbar"><span class="tube" role="img" aria-label="${n}%"><i style="width:${n}%"></i></span><b><bdi>${n}%</bdi></b>${l?`<span class="fsub">${esc(l)}</span>`:''}</span>`;
 const pctOf=(a,n)=>n?`data-pct="${Math.round(a*100/n)}" data-sub="${esc(a+' / '+n+' '+T('f_done'))}"`:'';
-/* Every title on an opportunity's page is closed until it is tapped; a second tap hides it again. What is open is remembered while the app is open. */
+/* Every title, on every screen, is closed until it is tapped; a second tap hides it again. What is open is remembered while the app is open. */
 function fold(){
-  const m=$('main'),k=st.sel;
-  m.querySelectorAll(':scope>.sec').forEach(h=>{
-    const id=k+':'+(h.dataset.f||h.textContent.trim()),d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('div'),t=h.querySelector('h2'),i=t.querySelector('.i'),tx=document.createElement('div');
-    d.className='g fold';d.dataset.fold=id;d.open=!!st.folds[id];b.className='dbody';tx.className='ftx';
-    let n=h.nextElementSibling;while(n&&!n.matches('.sec,.fold,.pb')){const x=n.nextElementSibling;b.appendChild(n);n=x}
+  const m=$('main'),k=['detail','project','planb'].includes(st.screen)?st.screen+':'+st.sel+(st.screen==='planb'?'.'+st.mail:''):st.screen;
+  m.querySelectorAll(':scope>.sec,:scope>.fullp').forEach(h=>{
+    const full=h.matches('.fullp'),t=h.querySelector('h2');if(!t)return;
+    const id=(st.screen==='detail'?st.sel:k)+':'+(h.dataset.f||t.textContent.trim()),d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('div'),i=t.querySelector('.i'),tx=document.createElement('div');
+    d.className='fold';d.dataset.fold=id;d.open=!!st.folds[id];b.className='dbody';tx.className='ftx';
+    if(full)h.classList.add('infold');
+    else{let n=h.nextElementSibling;while(n&&!n.matches('.sec,.fold,.pb,.flat,.fullp,.btn')){const x=n.nextElementSibling;b.appendChild(n);n=x}}
     if(i)s.appendChild(i);
     tx.innerHTML=`<b>${esc(t.textContent)}</b>`+(h.dataset.pct?foldBar(+h.dataset.pct,h.dataset.sub):h.dataset.sub?`<span class="fsub">${esc(h.dataset.sub)}</span>`:'');s.appendChild(tx);
-    h.querySelectorAll('.pill').forEach(p=>s.appendChild(p));h.querySelectorAll('.link').forEach(p=>b.appendChild(p));
-    s.insertAdjacentHTML('beforeend',ic('caret-right','s pbc flip'));d.append(s,b);h.replaceWith(d);
+    if(!full){h.querySelectorAll('.pill').forEach(p=>s.appendChild(p));h.querySelectorAll('.link').forEach(p=>b.appendChild(p))}
+    s.insertAdjacentHTML('beforeend',ic('caret-right','s pbc flip'));d.append(s,b);h.replaceWith(d);if(full){t.remove();b.appendChild(h)}
   });
 }
+const stepsPct=k=>{const a=D.steps.filter(s=>s.track===k.id),n=a.filter(s=>s.done).length;return a.length?foldBar(Math.round(n*100/a.length),n+' / '+a.length+' '+T('f_steps')):''};
 function docsBlock(k){
   const ds=k.docs||[],fs=k.files||[];if(!ds.length&&!fs.length)return '';
   const of=x=>fs.find(f=>f.doc===x.id),A=(f,t)=>`<a class="dopen press" href="${esc(safeUrl(f.u))}" target="_blank" rel="noopener"><span class="t">${esc(t)}</span>${ic('arrow-square-out','s')}</a>`;
@@ -825,7 +846,7 @@ function docsBlock(k){
   const has=ds.filter(of).map(x=>`<div class="drow"><label class="step dstep">${box(x)}</label><div style="flex:1;min-width:0">${A(of(x),x.t)}${x.note?`<span class="s muted dnote">${esc(x.note)}</span>`:''}</div></div>`);
   const no=ds.filter(x=>!of(x)).map(x=>`<label class="step ${x.done?'done':''}">${box(x)}<span style="flex:1"><span class="t">${esc(x.t)}</span>${sub(x)}</span><span class="pill p-mute">${esc(T('d_nofile'))}</span></label>`);
   const n=own.length+has.length;
-  return `<details class="g docs fold" data-docs="${esc(k.id)}" ${st.docsOpen===k.id?'open':''}><summary>${ic('clipboard-text')}<div class="ftx"><b>${esc(T('docs'))}</b>${ds.length?foldBar(Math.round(ds.filter(x=>x.done).length*100/ds.length),ds.filter(x=>x.done).length+' / '+ds.length+' '+T('f_ready')):''}</div><span class="pill ${n?'p-ok':'p-mute'}">${n?`<bdi>${n}</bdi> ${esc(T('d_open'))}`:esc(T('d_nofile'))}</span>${ic('caret-right','s pbc flip')}</summary>
+  return `<details class="docs fold" data-docs="${esc(k.id)}" ${st.docsOpen===k.id?'open':''}><summary>${ic('clipboard-text')}<div class="ftx"><b>${esc(T('docs'))}</b>${ds.length?foldBar(Math.round(ds.filter(x=>x.done).length*100/ds.length),ds.filter(x=>x.done).length+' / '+ds.length+' '+T('f_ready')):''}</div><span class="pill ${n?'p-ok':'p-mute'}">${n?`<bdi>${n}</bdi> ${esc(T('d_open'))}`:esc(T('d_nofile'))}</span>${ic('caret-right','s pbc flip')}</summary>
     <div class="dbody">${n?`<p class="lab2">${esc(T('d_tap'))}</p>${own.join('')}${has.join('')}`:''}${no.length?`<p class="lab2">${esc(T('d_need'))}</p>${no.join('')}`:''}</div></details>`;
 }
 function roundsBlock(k){
@@ -845,11 +866,11 @@ function sitesScreen(){
   const a=sitesOf();if(!a.length)return `<p class="empty">${esc(T('none'))}</p>`;
   const F={yes:0,maybe:1,no:2},pl={full:'p-ok',part:'p-wait',no:'p-mute'},fp={yes:'p-ok',maybe:'p-new',no:'p-mute'};
   return `<p class="faint" style="font-size:14px;margin:0 2px 12px">${esc(T('sites_sub'))}</p>${a.map(x=>{const id='sites:'+x.id,fs=(x.finds||[]).slice().sort((p,q)=>(F[p.fit]??3)-(F[q.fit]??3)),s=pl[x.status]?x.status:'no';
-    return `<details class="g fold" data-fold="${esc(id)}" ${st.folds[id]?'open':''}><summary><div class="ftx"><b>${esc(x.name||x.id)}</b><span class="fsub">${esc(x.checked?T('sites_last')+': '+fmt(x.checked):T('sites_never'))}${x.finds?` · ${esc(T('sites_found'))}: <bdi>${fs.length}</bdi>`:''}</span></div><span class="pill ${pl[s]}">${esc(T('site_'+s))}</span>${ic('caret-right','s pbc flip')}</summary>
+    return `<details class="fold" data-fold="${esc(id)}" ${st.folds[id]?'open':''}><summary><div class="ftx"><b>${esc(x.name||x.id)}</b><span class="fsub">${esc(x.checked?T('sites_last')+': '+fmt(x.checked):T('sites_never'))}${x.finds?` · ${esc(T('sites_found'))}: <bdi>${fs.length}</bdi>`:''}</span></div><span class="pill ${pl[s]}">${esc(T('site_'+s))}</span>${ic('caret-right','s pbc flip')}</summary>
       <div class="dbody">${x.note?`<p class="note" style="margin:4px 0 12px">${esc(x.note)}</p>`:''}${x.url?`<a class="btn b-gl w press" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${ic('arrow-square-out')}${esc(T('sites_open'))}</a>`:''}
       ${fs.map(f=>`<div class="find"><div class="fh"><b>${esc(f.t)}</b><span class="pill ${fp[f.fit]||'p-mute'}">${esc(T('sfit_'+(fp[f.fit]?f.fit:'maybe')))}</span></div><p class="s muted">${esc([f.org,f.country,f.deadline?T('deadline')+' '+fmt(f.deadline):''].filter(Boolean).join(' · '))}</p>${f.why?`<p>${esc(f.why)}</p>`:''}<div class="fb">${f.u?`<a class="mini-btn press" href="${esc(safeUrl(f.u))}" target="_blank" rel="noopener">${ic('arrow-square-out','s')}${esc(T('sites_ad'))}</a>`:''}${f.track&&D.tracks.some(t=>t.id===f.track)?`<button class="mini-btn press" data-open="${esc(f.track)}">${ic('briefcase','s')}${esc(T('sites_app'))}</button>`:''}</div></div>`).join('')||(x.finds?`<p class="note" style="margin-top:12px">${esc(T('sites_none'))}</p>`:'')}</div></details>`}).join('')}`;
 }
-const sitesBtn=()=>{const a=sitesOf();return a.length?`<button class="g row press mrow" data-go="sites"><span class="ico">${ic('magnifying-glass')}</span><span class="tx"><span class="t">${esc(T('sites'))}</span><br><span class="s">${esc(a.map(x=>x.name).join(', '))}</span></span>${ic('caret-right','s flip')}</button>`:''};
+const sitesBtn=()=>{const a=sitesOf();return a.length?`<div class="flat"><button class="press" data-go="sites">${ic('magnifying-glass')}<span class="ftx"><b>${esc(T('sites'))}</b><span class="fsub clamp1">${esc(a.map(x=>x.name).join(', '))}</span></span>${ic('caret-right','s flip')}</button></div>`:''};
 function refsScreen(){
   const R=D.referees||[];
   const need=D.tracks.filter(k=>k.letters&&!/^none/i.test(k.letters)&&k.letters!=='—');
@@ -915,17 +936,6 @@ function myChanges(){
   const seen={};D.tracks.forEach(k=>(k.docs||[]).filter(x=>x._at&&x._at>since&&!seen[x.id]).forEach(x=>{seen[x.id]=1;out.push(`- document ${x.done?'ready':'not ready'}: ${x.t}${x.shared?'':' ('+k.short+')'}`)}));
   return out;
 }
-function msgFor(who){
-  const now=new Date().toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  const ch=myChanges();
-  if(who==='claude'){
-    const g=lastOf('ChatGPT');
-    return `update\nFrom my Postdoc journey app, ${now}.\n${ch.length?'Since your last update I did:\n'+ch.join('\n'):'No changes on my side since your last update.'}\nChatGPT's latest entry: ${g.label||'none'} (${ago(g.ms)}).\nPlease read the newest files in 09_Sync_Log and 10_Platform/proposals${conn.api?', and my ticks in 10_Platform/PLATFORM_ACTIONS.json':''}, merge what is verified, save a small PLATFORM_PATCH file in 10_Platform (see PLATFORM_UPDATE_PROCEDURE.md) so my app refreshes, and tell me the one decision I need to make.`;
-  }
-  const c=lastOf('Claude');
-  const tasks=D.collab.filter(x=>x.type==='task'&&!['done','verified','resolved'].includes(x.status)).map(x=>'- '+x.text);
-  return `update\nFrom my Postdoc journey app, ${now}.\nClaude's latest entry: ${c.label||'none'} (${ago(c.ms)}).\n${tasks.length?'Your open tasks:\n'+tasks.join('\n')+'\n':''}${ch.length?'What I did on my side:\n'+ch.join('\n')+'\n':''}Read the newest MSCA_SYNC files in 09_Sync_Log, do your open tasks, save your work as the next MSCA_SYNC_0NN_CHATGPT.md in 09_Sync_Log (put app data changes in 10_Platform/proposals), and end with your UPDATE block.`;
-}
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
   try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
@@ -937,13 +947,9 @@ function layer(){
   if(!st.layer){$('layer').innerHTML='';return}
   let h='';
   if(st.layer==='update'){
-    const c=lastOf('Claude'),g=lastOf('ChatGPT');
-    const rq=LS.get('pj-req',null),rqt=rq&&rq.at?new Date(rq.at).toLocaleTimeString(st.lang==='ar'?'ar-DZ':'en-GB',{hour:'2-digit',minute:'2-digit'}):'';
-    const rqLine=rq?(rq.ok===false?`<p class="note" style="color:var(--bad)">${esc(T('req_none'))}</p>`:`<p class="s" style="font-weight:600">${ic('check-circle')} ${esc(T('req_ok'))} · ${esc(T('req_s'))} <bdi>${esc(rqt)}</bdi></p>`):'';
-    h=`<h2>${esc(T('upd_t'))}</h2><p class="lead">${esc(T('upd_s'))}</p>
-    <div class="g upd"><div class="h"><span class="ico" style="color:var(--brown)">${ic('sparkle')}</span><span style="flex:1"><b>Claude</b><br><span class="faint" style="font-size:12.5px">${esc(T('role_c'))}</span></span></div>${rqLine}<p class="s">${esc(T('last'))}: ${esc(ago(c.ms))}${c.label?' · <bdi class="nw">'+esc(c.label)+'</bdi>':''}</p><button class="btn b-claude w press" data-ask="claude">${ic('arrows-clockwise')}${esc(T('ask_c'))}</button></div>
-    <div class="g upd"><div class="h"><span class="ico">${ic('robot')}</span><span style="flex:1"><b>ChatGPT</b><br><span class="faint" style="font-size:12.5px">${esc(T('role_o'))}</span></span></div><p class="s">${esc(T('gpt_hint'))}</p><p class="s">${esc(T('last'))}: ${esc(ago(g.ms))}${g.label?' · <bdi class="nw">'+esc(g.label)+'</bdi>':''}</p><button class="btn b-gpt w press" data-ask="gpt">${ic('arrow-square-out')}${esc(T('ask_o'))}</button></div>
-    ${SRC==='remote'?`<button class="btn b-gl w press" style="margin-top:14px" data-refresh="1">${ic('cloud-arrow-down')}${esc(T('refresh'))} · ${esc(ago(fresh))}</button>`:''}`;
+    h=`<h2>${esc(T('upd_t'))}</h2><p class="lead" aria-live="polite">${esc(reqState())}</p>
+    <div class="g upd"><div class="h">${ic('sparkle')}<b>Claude + ChatGPT</b></div><p class="s" style="margin-bottom:0">${esc(T('last'))}: ${esc(ago(lastUpd()))}</p></div>
+    <button class="btn b-pri w press" style="margin-top:14px" data-close="1">${ic('check')}${esc(T('upd_ok'))}</button>`;
   }else if(st.layer==='settings'){
     h=`<h2>${esc(T('settings'))}</h2>
     <p class="lab2">${esc(T('mode'))}</p><div class="seg">${['system','light','dark','amoled'].map(m=>`<button data-setmode="${m}" aria-pressed="${st.mode===m}">${esc(T('m_'+m))}</button>`).join('')}</div>
@@ -976,7 +982,7 @@ function render(){
     if(SRC==='remote'&&!loaded&&!(pulling&&(conn.api||conn.key)))html=setupScreen();
     else if(!loaded)html=`<p class="empty">…</p>`;
     else html=st.screen==='home'?home():st.screen==='apps'?appsScreen():st.screen==='detail'?detailScreen():st.screen==='project'?projectScreen():st.screen==='email'?emailScreen():st.screen==='planb'?planbScreen():st.screen==='master'?masterScreen():st.screen==='cal'?calScreen():st.screen==='decide'?decideScreen():st.screen==='refs'?refsScreen():st.screen==='sites'?sitesScreen():teamScreen();
-    $('main').innerHTML=html;if(loaded&&st.screen==='detail')fold();layer();
+    $('main').innerHTML=html;if(loaded&&html.indexOf('class="g rescue')<0)fold();layer();
     if(loaded&&st.screen!==lastScr){lastScr=st.screen;const m=$('main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter')}
   }catch(err){rescue(err)}
 }
@@ -1007,7 +1013,7 @@ function setDoc(target,done,at,t){
 }
 function takeSnapshot(r){
   const d=r.data||{};
-  D={tracks:d.tracks||[],steps:d.steps||[],collab:d.collab||[],sync:d.sync||[],log:d.log||[],meta:d.meta||{},links:d.links||[],referees:d.referees||[],live:r.live||[],actions:r.actions||[]};
+  D={tracks:d.tracks||[],steps:d.steps||[],collab:d.collab||[],sync:d.sync||[],log:d.log||[],meta:d.meta||{},links:d.links||[],referees:d.referees||[],live:r.live||[],actions:r.actions||[],patches:r.patches||[]};
   applyActions(D.actions);
   const mu=D.meta&&D.meta.actionsMergedUntil?Date.parse(D.meta.actionsMergedUntil):0;
   let q=LS.get('pj-queue',[]);if(mu){const k=q.filter(a=>(Date.parse(a.at)||0)>mu);if(k.length!==q.length){q=k;LS.set('pj-queue',q)}}
@@ -1043,13 +1049,14 @@ async function flush(){
   const keep=[];for(const a of q){try{await call({a:'act',type:a.type,target:a.target,value:a.value,at:a.at})}catch(e){keep.push(a)}}
   LS.set('pj-queue',keep);
 }
+setInterval(()=>{const q=LS.get('pj-req',null);if(q&&q.live&&document.visibilityState==='visible'&&SRC==='remote'&&lastUpd()<=Date.parse(q.at)+60000&&Date.now()-Date.parse(q.at)<3600000)pull(true)},60000);
 async function requestUpdate(force){
   const prev=LS.get('pj-req',null),now=Date.now();
   if(!force&&prev&&prev.ok&&now-(Date.parse(prev.at)||0)<120000)return;
   const a={type:'decision',target:'req-update',value:{choice:'Update now'},at:nowIso()};
   if(SRC!=='remote'||!conn.api){LS.set('pj-req',{at:a.at,ok:false});if(st.layer==='update')layer();return}
-  LS.set('pj-req',{at:a.at,ok:true});if(st.layer==='update')layer();
-  try{await call({a:'act',type:a.type,target:a.target,value:a.value,at:a.at});toast(T('req_ok'))}
+  const show=x=>{LS.set('pj-req',Object.assign({at:a.at,ok:true},x));if(st.layer==='update')layer()};show();
+  try{const r=await call({a:'act',type:a.type,target:a.target,value:a.value,at:a.at});show({live:!!(r&&r.started&&r.started.claude)});await pull(true);if(st.layer==='update')layer()}
   catch(e){const q=LS.get('pj-queue',[]);q.push(a);LS.set('pj-queue',q);toast(T('saved_q'))}
 }
 async function act(type,target,value){
@@ -1088,10 +1095,6 @@ document.addEventListener('click',async e=>{
   if((el=q('[data-lfilter]'))){st.lfilter=el.dataset.lfilter;render();return}
   if((el=q('[data-tip]'))){st.tip=el.dataset.tip;const t=document.querySelector('.tip');if(t)t.textContent=st.tip;return}
   if((el=q('[data-copy]'))){toast((await copyText(el.dataset.copy))?T('copied'):el.dataset.copy);return}
-  if((el=q('[data-ask]'))){const w=el.dataset.ask;
-    if(w==='claude'){await requestUpdate(true);return}
-    const ok=await copyText('update');const custom=conn.gptUrl;
-    toast(ok?T('copied')+': update':'');openUrl(/^https:\/\//.test(custom||'')?custom:'https://chatgpt.com/?q=update');return}
   if((el=q('[data-refresh]'))){await pull(true);layer();return}
   if((el=q('[data-decide]'))){try{await act('decision',el.dataset.decide,{choice:el.dataset.choice})}catch(err){toast(T('savefail'))}return}
   if((el=q('[data-savechats]'))||(el=q('[data-connect]'))){
