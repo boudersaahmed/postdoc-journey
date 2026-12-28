@@ -443,7 +443,7 @@ discovery:'Found',agreement:'Agreed',disagreement:'Settled',recommendation:'Advi
 done:'Done',verified:'Verified',resolved:'Resolved',proposed:'Proposed',pending:'Pending',
 logbook:'Logbook',synch:'Sync history',live_feed:'Live from your Drive',live_sub:'The newest files both assistants saved in the sync log.',
 role_c:'Coordinates and reviews',role_o:'Drafts and researches',ask_c:'Update now',ask_o:'Open ChatGPT',
-upd_t:'Update',upd_ok:'OK',f_opps:'opportunities',f_steps:'steps',f_next:'Next',req_ok:'Your request is saved',req_live:'Claude has started in the background, and ChatGPT has been asked too. The app shows the result by itself. You can close it.',req_daily:'It will be done at the next daily check, at 19:45. You can close the app.',req_done:'Everything is up to date since your last request.',req_s:'requested at',req_none:'Connect the live link in Settings so Update can run in the background.',gpt_hint:'ChatGPT works when you open it. Just send: update',whatsnew:'New updates',gotit:'Got it',
+upd_t:'Update',upd_ok:'OK',f_opps:'opportunities',f_steps:'steps',f_next:'Next',req_ok:'Your request is saved',req_live:'Claude has started now, in the background. The app shows the result by itself. You can close it.',req_gpt:'ChatGPT has been asked too. What it finds comes with a later check.',req_daily:'It will be done at the next daily check, at 19:45. You can close the app.',req_done:'Everything is up to date since your last request.',req_s:'requested at',req_none:'Connect the live link in Settings so Update can run in the background.',gpt_hint:'ChatGPT works when you open it. Just send: update',whatsnew:'New updates',gotit:'Got it',
 msg_prev:'See the message',refresh:'Refresh this app',refreshed:'Updated',ago_now:'just now',ago_m:'min ago',ago_h:'h ago',never:'not yet',
 settings:'Settings',mode:'Mode',m_system:'Phone',m_light:'Light',m_dark:'Dark',m_amoled:'AMOLED',language:'Language',
 layout:'Opportunity pages',l_list:'List',l_icons:'Icons',
@@ -475,7 +475,7 @@ discovery:'اكتشافات',agreement:'اتفاق',disagreement:'خلاف مح�
 done:'منجز',verified:'مُتحقَّق منه',resolved:'محسوم',proposed:'مقترح',pending:'قيد الانتظار',
 logbook:'السجل',synch:'سجل المزامنة',live_feed:'مباشرة من Drive',live_sub:'أحدث الملفات التي حفظها المساعدان في سجل المزامنة.',
 role_c:'ينسّق ويراجع',role_o:'يكتب المسودات ويبحث',ask_c:'حدّث الآن',ask_o:'افتح ChatGPT',
-upd_t:'تحديث',upd_ok:'حسنًا',f_opps:'فرص',f_steps:'خطوات',f_next:'التالي',req_ok:'تم حفظ طلبك',req_live:'بدأ Claude العمل في الخلفية، وطُلب ذلك من ChatGPT أيضًا. ستظهر النتيجة في التطبيق وحدها. يمكنك إغلاقه.',req_daily:'سيتم التحديث في المراجعة اليومية القادمة، الساعة 19:45. يمكنك إغلاق التطبيق.',req_done:'كل شيء محدّث منذ آخر طلب لك.',req_s:'طُلب في',req_none:'اربط الرابط المباشر في الإعدادات ليعمل التحديث في الخلفية.',gpt_hint:'يعمل ChatGPT عندما تفتحه. أرسل فقط: update',whatsnew:'تحديثات جديدة',gotit:'حسنًا',
+upd_t:'تحديث',upd_ok:'حسنًا',f_opps:'فرص',f_steps:'خطوات',f_next:'التالي',req_ok:'تم حفظ طلبك',req_live:'بدأ Claude الآن في الخلفية. سيعرض التطبيق النتيجة وحده. يمكنك إغلاقه.',req_gpt:'طُلب من ChatGPT أيضا. ما يجده يصل مع فحص لاحق.',req_daily:'سيتم التحديث في المراجعة اليومية القادمة، الساعة 19:45. يمكنك إغلاق التطبيق.',req_done:'كل شيء محدّث منذ آخر طلب لك.',req_s:'طُلب في',req_none:'اربط الرابط المباشر في الإعدادات ليعمل التحديث في الخلفية.',gpt_hint:'يعمل ChatGPT عندما تفتحه. أرسل فقط: update',whatsnew:'تحديثات جديدة',gotit:'حسنًا',
 msg_prev:'عرض الرسالة',refresh:'تحديث التطبيق',refreshed:'آخر تحديث',ago_now:'الآن',ago_m:'د',ago_h:'س',never:'لم يحدث بعد',
 settings:'الإعدادات',mode:'الوضع',m_system:'الهاتف',m_light:'فاتح',m_dark:'داكن',m_amoled:'أسود كامل',language:'اللغة',
 layout:'صفحات الفرص',l_list:'قائمة',l_icons:'أيقونات',
@@ -655,7 +655,7 @@ function reqState(){
   if(q.ok===false)return T('req_none');
   const at=Date.parse(q.at)||0,h=new Date(at).toLocaleTimeString(st.lang==='ar'?'ar-DZ':'en-GB',{hour:'2-digit',minute:'2-digit'});
   if(lastUpd()>at+60000)return T('req_done');
-  return `${T('req_ok')} (${h}). ${T(q.live?'req_live':'req_daily')}`;
+  return `${T('req_ok')} (${h}). ${T(q.live?'req_live':'req_daily')}${q.gpt?' '+T('req_gpt'):''}`;
 }
 function aiDuo(){
   return `<div class="g pad ai1"><div class="h">${ic('sparkle')}<b>Claude + ChatGPT</b></div><p class="fsub">${esc(T('last'))}: ${esc(ago(lastUpd()))}</p>${reqState()?`<p class="fsub">${esc(reqState())}</p>`:''}<button class="btn b-pri w press" data-layer="update">${ic('arrows-clockwise')}${esc(T('update'))}</button></div>`;
@@ -1134,7 +1134,7 @@ async function requestUpdate(force){
   const a={type:'decision',target:'req-update',value:{choice:'Update now'},at:nowIso()};
   if(SRC!=='remote'||!conn.api){LS.set('pj-req',{at:a.at,ok:false});if(st.layer==='update')layer();return}
   const show=x=>{LS.set('pj-req',Object.assign({at:a.at,ok:true},x));if(st.layer==='update')layer()};show();
-  try{const r=await call({a:'act',type:a.type,target:a.target,value:a.value,at:a.at});show({live:!!(r&&r.started&&r.started.claude)});await pull(true);if(st.layer==='update')layer()}
+  try{const r=await call({a:'act',type:a.type,target:a.target,value:a.value,at:a.at});show({live:!!(r&&r.started&&r.started.claude),gpt:!!(r&&r.started&&r.started.gpt)});await pull(true);if(st.layer==='update')layer()}
   catch(e){const q=LS.get('pj-queue',[]);q.push(a);LS.set('pj-queue',q);toast(T('saved_q'))}
 }
 async function act(type,target,value){
