@@ -455,7 +455,7 @@ role_c:'Coordinates and reviews',role_o:'Drafts and researches',ask_c:'Update no
 upd_t:'Update',upd_ok:'OK',f_opps:'opportunities',f_steps:'steps',f_next:'Next',req_ok:'Your request is saved',req_live:'Claude has started now, in the background. The app shows the result by itself. You can close it.',req_gpt:'ChatGPT has been asked too. What it finds comes with a later check.',req_daily:'It will be done at the next daily check, at 19:45. You can close the app.',req_done:'Everything is up to date since your last request.',req_s:'requested at',req_none:'Connect the live link in Settings so Update can run in the background.',gpt_hint:'ChatGPT works when you open it. Just send: update',whatsnew:'New updates',gotit:'Got it',
 msg_prev:'See the message',refresh:'Refresh this app',refreshed:'Updated',ago_now:'just now',ago_m:'min ago',ago_h:'h ago',never:'not yet',
 settings:'Settings',mode:'Mode',m_system:'Phone',m_light:'Light',m_dark:'Dark',m_amoled:'AMOLED',language:'Language',
-layout:'Opportunity pages',l_list:'List',l_icons:'Icons',
+layout:'Opportunity pages',links_in:'Open links in',lk_chrome:'Google Chrome',lk_phone:'Phone default',nochrome:'Chrome did not open. Tap the link again.',l_list:'List',l_icons:'Icons',
 conn:'Your private key',conn_sub:'Your data travels encrypted. Open the private link Claude gave you once, or paste the key here.',api:'Apps Script link',key:'Your key',save:'Save and connect',disc:'Disconnect',
 conn_ok:'Connected',conn_bad:'Could not connect',wrong_key:'The key is wrong.',no_key:'The key is not set in Apps Script yet.',offline:'Offline, showing saved data',
 setup_t:'Unlock your journey',setup_s:'Your applications are stored encrypted. Open the private link from Claude once, or paste your key below. Only this phone keeps it.',
@@ -487,7 +487,7 @@ role_c:'ينسّق ويراجع',role_o:'يكتب المسودات ويبحث',a
 upd_t:'تحديث',upd_ok:'حسنًا',f_opps:'فرص',f_steps:'خطوات',f_next:'التالي',req_ok:'تم حفظ طلبك',req_live:'بدأ Claude الآن في الخلفية. سيعرض التطبيق النتيجة وحده. يمكنك إغلاقه.',req_gpt:'طُلب من ChatGPT أيضا. ما يجده يصل مع فحص لاحق.',req_daily:'سيتم التحديث في المراجعة اليومية القادمة، الساعة 19:45. يمكنك إغلاق التطبيق.',req_done:'كل شيء محدّث منذ آخر طلب لك.',req_s:'طُلب في',req_none:'اربط الرابط المباشر في الإعدادات ليعمل التحديث في الخلفية.',gpt_hint:'يعمل ChatGPT عندما تفتحه. أرسل فقط: update',whatsnew:'تحديثات جديدة',gotit:'حسنًا',
 msg_prev:'عرض الرسالة',refresh:'تحديث التطبيق',refreshed:'آخر تحديث',ago_now:'الآن',ago_m:'د',ago_h:'س',never:'لم يحدث بعد',
 settings:'الإعدادات',mode:'الوضع',m_system:'الهاتف',m_light:'فاتح',m_dark:'داكن',m_amoled:'أسود كامل',language:'اللغة',
-layout:'صفحات الفرص',l_list:'قائمة',l_icons:'أيقونات',
+layout:'صفحات الفرص',links_in:'فتح الروابط في',lk_chrome:'Google Chrome',lk_phone:'متصفح الهاتف',nochrome:'لم يفتح Chrome. اضغط على الرابط مرة أخرى.',l_list:'قائمة',l_icons:'أيقونات',
 conn:'مفتاحك الخاص',conn_sub:'بياناتك تنتقل مشفّرة. افتح الرابط الخاص الذي أعطاك إياه Claude مرة واحدة، أو الصق المفتاح هنا.',api:'رابط Apps Script',key:'مفتاحك',save:'حفظ واتصال',disc:'قطع الاتصال',
 conn_ok:'متصل',conn_bad:'تعذّر الاتصال',wrong_key:'المفتاح غير صحيح.',no_key:'لم يُضبط المفتاح في Apps Script بعد.',offline:'دون اتصال، تُعرض البيانات المحفوظة',
 setup_t:'افتح رحلتك',setup_s:'طلباتك محفوظة مشفّرة. افتح الرابط الخاص من Claude مرة واحدة، أو الصق مفتاحك أدناه. يحتفظ به هذا الهاتف وحده.',
@@ -501,7 +501,7 @@ const st={lang:'en',mode:'system',layout:'icons',screen:'home',sel:null,filter:'
 let D={tracks:[],steps:[],collab:[],sync:[],log:[],live:[],actions:[],meta:{},links:[],referees:[]};
 let lastScr=null,SRC=null,db=null,loaded=false,fresh=null,offline=false,conn={},installEvt=null,toastT=0,pulling=false,connErr='';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-(function(){const p=LS.get('pj-prefs',{});if(L[p.lang])st.lang=p.lang;if(['system','light','dark','amoled'].includes(p.mode))st.mode=p.mode;if(p.layout==='list')st.layout='list';conn=LS.get('pj-conn',{})||{};
+(function(){const p=LS.get('pj-prefs',{});if(L[p.lang])st.lang=p.lang;if(['system','light','dark','amoled'].includes(p.mode))st.mode=p.mode;if(p.layout==='list')st.layout='list';if(p.links==='phone')st.links='phone';conn=LS.get('pj-conn',{})||{};
  try{const m=location.hash.match(/[#&]k=([^&]+)/),a=location.hash.match(/[#&]api=([^&]+)/);if(m||a){if(m)conn.key=decodeURIComponent(m[1]);if(a){const u=decodeURIComponent(a[1]);if(/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u))conn.api=u}LS.set('pj-conn',conn);history.replaceState(null,'',location.pathname+location.search+'#home')}}catch(e){}})();
 const T=k=>(L[st.lang][k]!=null?L[st.lang][k]:L.en[k]!=null?L.en[k]:k);
 const pd=s=>{if(!s)return null;const m=String(s).slice(0,10).split('-').map(Number);return m.length===3&&m[0]?new Date(m[0],m[1]-1,m[2]):null};
@@ -524,8 +524,20 @@ function applyPrefs(){
   const r=document.documentElement,m=st.mode==='amoled'?'amoled':isDark()?'dark':'light';
   r.dataset.mode=m;r.dataset.layout=st.layout;r.lang=st.lang;r.dir=st.lang==='ar'?'rtl':'ltr';
   const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',m==='light'?'#F5F1E8':m==='amoled'?'#000000':'#0B1730');
-  LS.set('pj-prefs',{lang:st.lang,mode:st.mode,layout:st.layout});
+  LS.set('pj-prefs',{lang:st.lang,mode:st.mode,layout:st.layout,links:st.links});
 }
+/* Web links open in Google Chrome. Android: an intent addressed to Chrome, which falls back to the normal link when Chrome is missing.
+   iPhone: Chrome's own link type; if Chrome does not open, the next tap uses the normal link. Gmail links stay as they are, so the Gmail app can take them. */
+const isAndroid=/android/i.test(navigator.userAgent),isApple=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios/i.test(navigator.userAgent);
+const chromeUrl=u=>isAndroid?'intent://'+u.slice(8)+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end':'googlechromes://'+u.slice(8);
+let noChrome=false;
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||st.links==='phone'||noChrome||!(isAndroid||isApple))return;
+  const u=a.getAttribute('href')||'';if(!/^https:\/\//.test(u)||/^https:\/\/mail\.google\.com\//.test(u))return;
+  if(isAndroid){a.setAttribute('href',chromeUrl(u));setTimeout(()=>a.setAttribute('href',u),400);return}
+  e.preventDefault();location.href=chromeUrl(u);
+  setTimeout(()=>{if(!document.hidden&&document.hasFocus()){noChrome=true;toast(T('nochrome'))}},2500);
+},true);
 function flag(c,w){
   w=w||30;const h=Math.round(w*2/3);
   const f={fr:'<rect width="36" height="24" fill="#fff"/><rect width="12" height="24" fill="#002395"/><rect x="24" width="12" height="24" fill="#ed2939"/>',
@@ -1095,6 +1107,7 @@ function layer(){
     h=`<h2>${esc(T('settings'))}</h2>
     <p class="lab2">${esc(T('mode'))}</p><div class="seg">${['system','light','dark','amoled'].map(m=>`<button data-setmode="${m}" aria-pressed="${st.mode===m}">${esc(T('m_'+m))}</button>`).join('')}</div>
     <p class="lab2">${esc(T('layout'))}</p><div class="seg">${['list','icons'].map(m=>`<button data-setlayout="${m}" aria-pressed="${st.layout===m}">${ic(m==='list'?'list-checks':'squares-four','s')}${esc(T('l_'+m))}</button>`).join('')}</div>
+    ${isAndroid||isApple?`<p class="lab2">${esc(T('links_in'))}</p><div class="seg">${['chrome','phone'].map(m=>`<button data-setlinks="${m}" aria-pressed="${(st.links||'chrome')===m}">${esc(T('lk_'+m))}</button>`).join('')}</div>`:''}
     <p class="lab2">${esc(T('language'))}</p><div class="seg">${[['en','English'],['ar','العربية']].map(([k,l])=>`<button data-setlang="${k}" aria-pressed="${st.lang===k}">${l}</button>`).join('')}</div>
     ${SRC!=='db'?connForm():''}
     ${SRC!=='db'?`<button class="btn b-pri w press" style="margin-top:6px" data-connect="1">${ic('check')}${esc(T('save'))}</button>`:''}
@@ -1251,6 +1264,7 @@ document.addEventListener('click',async e=>{
   if((el=q('[data-seenlog]'))){LS.set('pj-seen-log',logItems().map(x=>x.k));render();return}
   if((el=q('[data-setmode]'))){st.mode=el.dataset.setmode;applyPrefs();render();return}
   if((el=q('[data-setlayout]'))){st.layout=el.dataset.setlayout;if(st.screen==='part'){st.screen='detail';history.replaceState(null,'','#app-'+st.sel)}applyPrefs();render();return}
+  if((el=q('[data-setlinks]'))){st.links=el.dataset.setlinks;noChrome=false;applyPrefs();layer();return}
   if((el=q('[data-setlang]'))){st.lang=el.dataset.setlang;applyPrefs();render();return}
   if((el=q('[data-filter]'))){st.filter=el.dataset.filter;render();return}
   if((el=q('[data-lfilter]'))){st.lfilter=el.dataset.lfilter;render();return}
